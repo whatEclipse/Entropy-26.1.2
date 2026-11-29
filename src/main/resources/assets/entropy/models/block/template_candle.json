@@ -1,0 +1,71 @@
+{
+	"credit": "Model by Luxintrus",
+	"textures": {
+		"particle": "#candle"
+	},
+	"elements": [
+		{
+			"name": "wick",
+			"from": [7.5, 14, 8],
+			"to": [8.5, 16, 8],
+			"rotation": {"angle": -45, "axis": "y", "origin": [8, 15, 8]},
+			"faces": {
+				"north": {"uv": [15, 0, 16, 2], "texture": "#candle"},
+				"east": {"uv": [6, 1, 7, 3], "texture": "#candle"},
+				"south": {"uv": [15, 0, 16, 2], "texture": "#candle"},
+				"west": {"uv": [15, 0, 16, 2], "texture": "#candle"},
+				"up": {"uv": [0, 0, 0, 0], "texture": "#candle"},
+				"down": {"uv": [0, 0, 0, 0], "texture": "#candle"}
+			}
+		},
+		{
+			"name": "wick",
+			"from": [7.5, 14, 8],
+			"to": [8.5, 16, 8],
+			"rotation": {"angle": 45, "axis": "y", "origin": [8, 15, 8]},
+			"faces": {
+				"north": {"uv": [15, 0, 16, 2], "texture": "#candle"},
+				"east": {"uv": [6, 1, 7, 3], "texture": "#candle"},
+				"south": {"uv": [15, 0, 16, 2], "texture": "#candle"},
+				"west": {"uv": [15, 0, 16, 2], "texture": "#candle"},
+				"up": {"uv": [0, 0, 0, 0], "texture": "#candle"},
+				"down": {"uv": [0, 0, 0, 0], "texture": "#candle"}
+			}
+		},
+		{
+			"name": "overlay",
+			"from": [5.75, 8.75, 5.75],
+			"to": [10.25, 14.25, 10.25],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 8, 1]},
+			"faces": {
+				"north": {"uv": [11, 0, 15, 5], "texture": "#candle"},
+				"east": {"uv": [7, 0, 11, 5], "texture": "#candle"},
+				"south": {"uv": [11, 0, 15, 5], "texture": "#candle"},
+				"west": {"uv": [7, 0, 11, 5], "texture": "#candle"},
+				"up": {"uv": [4, 8, 8, 12], "texture": "#candle"}
+			}
+		},
+		{
+			"name": "body",
+			"from": [6, 0, 6],
+			"to": [10, 14, 10],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 0, 1]},
+			"faces": {
+				"north": {"uv": [4, 2, 0, 16], "texture": "#candle"},
+				"east": {"uv": [0, 2, 4, 16], "texture": "#candle"},
+				"south": {"uv": [4, 2, 0, 16], "texture": "#candle"},
+				"west": {"uv": [0, 2, 4, 16], "texture": "#candle"},
+				"up": {"uv": [0, 0, 0, 0], "texture": "#candle"},
+				"down": {"uv": [4, 12, 8, 16], "texture": "#candle", "cullface": "down"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "group",
+			"origin": [8, 8, 8],
+			"color": 0,
+			"children": [0, 1, 2, 3]
+		}
+	]
+}

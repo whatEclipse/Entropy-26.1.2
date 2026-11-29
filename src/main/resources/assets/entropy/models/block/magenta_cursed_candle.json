@@ -1,0 +1,6 @@
+{
+  "parent": "befoul:block/template_candle",
+  "textures": {
+    "candle": "befoul:block/magenta_cursed_candle"
+  }
+}

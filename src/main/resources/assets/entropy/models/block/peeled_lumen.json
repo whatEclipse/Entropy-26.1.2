@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "befoul:block/lumen_bottom",
+    "east": "befoul:block/lumen_side",
+    "north": "befoul:block/lumen_side",
+    "particle": "befoul:block/lumen_side",
+    "south": "befoul:block/lumen_side",
+    "up": "befoul:block/lumen_top_peeled",
+    "west": "befoul:block/lumen_side"
+  }
+}

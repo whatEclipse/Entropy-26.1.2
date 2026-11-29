@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "befoul:block/lumen_stem_plant"
+  }
+}

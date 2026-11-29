@@ -1,0 +1,6 @@
+{
+  "parent": "befoul:block/template_book_stack_0_r3",
+  "textures": {
+    "book": "befoul:block/book_stack_2"
+  }
+}

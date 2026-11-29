@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "befoul:block/lumen_stem_plant"
+  }
+}

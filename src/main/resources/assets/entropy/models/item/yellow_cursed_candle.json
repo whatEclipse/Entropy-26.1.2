@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "befoul:item/yellow_cursed_candle"
+  }
+}

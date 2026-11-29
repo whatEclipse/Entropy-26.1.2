@@ -1,0 +1,8 @@
+{
+  "parent": "befoul:block/template_cushion",
+  "textures": {
+    "bottom": "befoul:block/cushion_bottom",
+    "side": "befoul:block/red_cushion_side",
+    "top": "befoul:block/red_cushion_top"
+  }
+}

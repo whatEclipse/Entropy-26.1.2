@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "layers=1": {
+      "model": "befoul:block/ink_layer1"
+    },
+    "layers=2": {
+      "model": "befoul:block/ink_layer2"
+    },
+    "layers=3": {
+      "model": "befoul:block/ink_layer3"
+    },
+    "layers=4": {
+      "model": "befoul:block/ink_layer4"
+    },
+    "layers=5": {
+      "model": "befoul:block/ink_layer5"
+    },
+    "layers=6": {
+      "model": "befoul:block/ink_layer6"
+    },
+    "layers=7": {
+      "model": "befoul:block/ink_layer7"
+    },
+    "layers=8": {
+      "model": "befoul:block/ink_layer8"
+    }
+  }
+}
