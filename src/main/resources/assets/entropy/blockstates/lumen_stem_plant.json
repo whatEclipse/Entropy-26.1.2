@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "befoul:block/lumen_stem_plant"
+      "model": "entropy:block/lumen_stem_plant"
     }
   }
 }

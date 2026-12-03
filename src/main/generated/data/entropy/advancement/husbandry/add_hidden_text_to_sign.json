@@ -1,0 +1,43 @@
+{
+  "parent": "entropy:husbandry/eat_lumen",
+  "criteria": {
+    "add_hidden_text_to_sign": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "#minecraft:signs"
+              }
+            }
+          },
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": "entropy:lumen_slice"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:item_used_on_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.husbandry.add_hidden_text_to_sign.description"
+    },
+    "icon": {
+      "id": "minecraft:dark_oak_sign"
+    },
+    "title": {
+      "translate": "advancements.husbandry.add_hidden_text_to_sign.title"
+    }
+  },
+  "requirements": [
+    [
+      "add_hidden_text_to_sign"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

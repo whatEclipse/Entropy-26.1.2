@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "befoul:item/lumenade"
+    "layer0": "entropy:item/lumenade"
   }
 }

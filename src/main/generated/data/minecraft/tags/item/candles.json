@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#entropy:warding_candles",
+      "required": false
+    },
+    {
+      "id": "#entropy:cursed_candles",
+      "required": false
+    }
+  ]
+}

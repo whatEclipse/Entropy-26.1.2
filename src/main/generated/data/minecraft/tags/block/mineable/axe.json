@@ -1,0 +1,13 @@
+{
+  "values": [
+    {
+      "id": "#entropy:lumens",
+      "required": false
+    },
+    {
+      "id": "#entropy:cushions",
+      "required": false
+    },
+    "entropy:giant_acorn_block"
+  ]
+}

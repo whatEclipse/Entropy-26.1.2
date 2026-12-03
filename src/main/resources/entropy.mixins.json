@@ -5,7 +5,10 @@
 	"refmap": "entropy.refmap.json",
 	"mixins": [
 		"ContractSignMixin",
-		"PlayerAttackMixin"
+		"PlayerAttackMixin",
+		"NearestAttackableTargetGoalMixin",
+		"HurtByTargetGoalMixin",
+		"NaturalSpawnerMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

@@ -2,9 +2,9 @@
 	"parent": "minecraft:block/block",
 	"ambientocclusion": false,
 	"textures": {
-		"0": "befoul:block/attached_lumen_stem_back",
-		"1": "befoul:block/lumen_stem",
-		"particle": "befoul:block/attached_lumen_stem_back"
+		"0": "entropy:block/attached_lumen_stem_back",
+		"1": "entropy:block/lumen_stem",
+		"particle": "entropy:block/attached_lumen_stem_back"
 	},
 	"elements": [
 		{

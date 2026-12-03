@@ -1,4 +1,4 @@
-package net.entropy;
+package net.entropy.client;
 
 import net.entropy.client.gui.ClosedContractScreen;
 import net.entropy.client.gui.ContractWitnessScreen;
@@ -18,6 +18,13 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.WritableBookContent;
+import net.entropy.particles.EntropyParticles;
+import net.entropy.registry.EntropyBlockEntities;
+import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
+import net.minecraft.client.particle.FlameParticle;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.minecraft.client.renderer.entity.NoopRenderer;
+import net.entropy.client.skull.EntropySkullModels;
 
 public class EntropyClient implements ClientModInitializer {
 	@Override
@@ -49,6 +56,11 @@ public class EntropyClient implements ClientModInitializer {
 
 			return InteractionResult.PASS;
 		});
+		ParticleProviderRegistry.getInstance().register(EntropyParticles.WARDING_FLAME, FlameParticle.Provider::new);
+		ParticleProviderRegistry.getInstance().register(EntropyParticles.CURSED_FLAME, FlameParticle.Provider::new);
+		EntityRendererRegistry.register(EntropyEntities.SEAT, NoopRenderer::new);
+		BlockEntityRenderers.register(EntropyBlockEntities.COFFER, CofferRenderer::new);
+		EntropySkullModels.register();
 		EntityRendererRegistry.register(EntropyEntities.BLOOD_SCYTHE, BloodScytheRenderer::new);
 		EntityRendererRegistry.register(EntropyEntities.THROWN_ATLAN_TRIDENT, ThrownAtlanTridentRenderer::new);
 

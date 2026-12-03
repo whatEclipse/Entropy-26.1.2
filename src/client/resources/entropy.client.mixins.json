@@ -3,6 +3,7 @@
 	"package": "net.entropy.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
+		"SkullBlockRendererMixin",
 		"ExampleClientMixin"
 	],
 	"injectors": {

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "befoul:item/cursed_candle"
+    "layer0": "entropy:item/cursed_candle"
   }
 }

@@ -1,0 +1,30 @@
+{
+  "parent": "minecraft:husbandry/root",
+  "criteria": {
+    "eat_lumen": {
+      "conditions": {
+        "item": {
+          "items": "entropy:lumen_slice"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.husbandry.eat_lumen.description"
+    },
+    "icon": {
+      "id": "entropy:lumen_slice"
+    },
+    "title": {
+      "translate": "advancements.husbandry.eat_lumen.title"
+    }
+  },
+  "requirements": [
+    [
+      "eat_lumen"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

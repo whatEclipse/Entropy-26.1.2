@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "befoul:item/rotten_lard"
+    "layer0": "entropy:item/rotten_lard"
   }
 }

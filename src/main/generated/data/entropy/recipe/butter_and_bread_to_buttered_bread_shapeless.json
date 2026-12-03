@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:bread",
+    "entropy:butter"
+  ],
+  "result": {
+    "count": 2,
+    "id": "entropy:buttered_bread"
+  }
+}

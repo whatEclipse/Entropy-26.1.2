@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "I": "entropy:lard"
+  },
+  "pattern": [
+    " A ",
+    "AIA",
+    " A "
+  ],
+  "result": {
+    "id": "entropy:foreboding_lens"
+  }
+}

@@ -56,6 +56,16 @@ public class EntropySoundsProvider extends FabricSoundsProvider {
         exporter.add(EntropySounds.STICKSHIFT_BAD_TO_THE_BONE, SoundTypeBuilder.of(EntropySounds.STICKSHIFT_BAD_TO_THE_BONE)
                 .subtitle("entropy.subtitles.block.stickshift.bad_to_the_bone")
                 .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(id("block/stickshift/bad_to_the_bone"))));
+
+        // Block sounds (cushion, lumen, book stack, moth source, coffer, moth bottle)
+        EntropySounds.BLOCK_SOUND_DATA.forEach((event, data) -> {
+            SoundTypeBuilder builder = SoundTypeBuilder.of(event);
+            if (data.subtitle() != null) builder.subtitle(data.subtitle());
+            for (String file : data.files()) {
+                builder.sound(SoundTypeBuilder.RegistrationBuilder.ofFile(id(file)));
+            }
+            exporter.add(event, builder);
+        });
     }
 
     @Override

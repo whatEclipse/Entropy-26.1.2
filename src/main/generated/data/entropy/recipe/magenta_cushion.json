@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "cushion",
+  "ingredients": [
+    "minecraft:magenta_dye",
+    [
+      "entropy:white_cushion",
+      "entropy:orange_cushion",
+      "entropy:light_blue_cushion",
+      "entropy:yellow_cushion",
+      "entropy:lime_cushion",
+      "entropy:pink_cushion",
+      "entropy:gray_cushion",
+      "entropy:light_gray_cushion",
+      "entropy:cyan_cushion",
+      "entropy:purple_cushion",
+      "entropy:blue_cushion",
+      "entropy:brown_cushion",
+      "entropy:green_cushion",
+      "entropy:red_cushion",
+      "entropy:black_cushion"
+    ]
+  ],
+  "result": {
+    "id": "entropy:magenta_cushion"
+  }
+}

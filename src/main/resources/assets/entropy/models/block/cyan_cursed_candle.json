@@ -1,6 +1,6 @@
 {
-  "parent": "befoul:block/template_candle",
+  "parent": "entropy:block/template_candle",
   "textures": {
-    "candle": "befoul:block/cyan_cursed_candle"
+    "candle": "entropy:block/cyan_cursed_candle"
   }
 }

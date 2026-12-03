@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "befoul:block/lumen_light"
+      "model": "entropy:block/lumen_light"
     }
   }
 }

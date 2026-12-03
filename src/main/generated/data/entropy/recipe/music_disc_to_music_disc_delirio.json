@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "minecraft:rose_bush",
+    "C": "#c:music_discs",
+    "P": "minecraft:phantom_membrane"
+  },
+  "pattern": [
+    "#",
+    "C",
+    "P"
+  ],
+  "result": {
+    "id": "entropy:music_disc_delirio"
+  }
+}

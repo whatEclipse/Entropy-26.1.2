@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:adventure/root",
+  "criteria": {
+    "killed_signer": {
+      "trigger": "entropy:contract_signer_kill"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancement.entropy.contract_killer.description"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "icon": {
+      "id": "entropy:closed_contract"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancement.entropy.contract_killer.title"
+    }
+  },
+  "requirements": [
+    [
+      "killed_signer"
+    ]
+  ]
+}

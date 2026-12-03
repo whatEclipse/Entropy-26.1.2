@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "minecraft:iron_ingot",
+  "base": "minecraft:netherite_hoe",
+  "result": {
+    "id": "entropy:scythe"
+  },
+  "template": "entropy:scythe_upgrade_template"
+}

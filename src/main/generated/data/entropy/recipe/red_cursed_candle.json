@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "cursed_candle",
+  "ingredients": [
+    "minecraft:red_dye",
+    [
+      "entropy:cursed_candle",
+      "entropy:white_cursed_candle",
+      "entropy:orange_cursed_candle",
+      "entropy:magenta_cursed_candle",
+      "entropy:light_blue_cursed_candle",
+      "entropy:yellow_cursed_candle",
+      "entropy:lime_cursed_candle",
+      "entropy:pink_cursed_candle",
+      "entropy:gray_cursed_candle",
+      "entropy:light_gray_cursed_candle",
+      "entropy:cyan_cursed_candle",
+      "entropy:purple_cursed_candle",
+      "entropy:blue_cursed_candle",
+      "entropy:brown_cursed_candle",
+      "entropy:green_cursed_candle",
+      "entropy:black_cursed_candle"
+    ]
+  ],
+  "result": {
+    "id": "entropy:red_cursed_candle"
+  }
+}

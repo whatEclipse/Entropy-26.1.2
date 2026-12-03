@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "I": "minecraft:glow_ink_sac"
+  },
+  "pattern": [
+    " A ",
+    "AIA",
+    " A "
+  ],
+  "result": {
+    "id": "entropy:nocturnal_lens"
+  }
+}

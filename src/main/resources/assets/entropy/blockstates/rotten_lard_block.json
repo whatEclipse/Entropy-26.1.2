@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "befoul:block/rotten_lard_block"
+      "model": "entropy:block/rotten_lard_block"
     }
   }
 }

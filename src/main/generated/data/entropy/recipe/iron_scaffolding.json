@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": "entropy:steel_bar",
+    "X": "minecraft:iron_bars"
+  },
+  "pattern": [
+    "IXI",
+    "IXI",
+    "IXI"
+  ],
+  "result": {
+    "count": 12,
+    "id": "entropy:iron_scaffolding"
+  }
+}

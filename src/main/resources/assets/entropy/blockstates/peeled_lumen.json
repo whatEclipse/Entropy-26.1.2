@@ -1,28 +1,28 @@
 {
   "variants": {
     "facing=down": {
-      "model": "befoul:block/peeled_lumen",
+      "model": "entropy:block/peeled_lumen",
       "x": 180
     },
     "facing=east": {
-      "model": "befoul:block/peeled_lumen",
+      "model": "entropy:block/peeled_lumen",
       "x": 90,
       "y": 90
     },
     "facing=north": {
-      "model": "befoul:block/peeled_lumen",
+      "model": "entropy:block/peeled_lumen",
       "x": 90
     },
     "facing=south": {
-      "model": "befoul:block/peeled_lumen",
+      "model": "entropy:block/peeled_lumen",
       "x": 90,
       "y": 180
     },
     "facing=up": {
-      "model": "befoul:block/peeled_lumen"
+      "model": "entropy:block/peeled_lumen"
     },
     "facing=west": {
-      "model": "befoul:block/peeled_lumen",
+      "model": "entropy:block/peeled_lumen",
       "x": 270,
       "y": 90
     }

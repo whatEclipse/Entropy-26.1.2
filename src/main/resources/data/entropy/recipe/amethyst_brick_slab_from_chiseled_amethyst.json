@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "entropy:chiseled_amethyst",
-  "result": {
-    "id": "entropy:amethyst_brick_slab",
-    "count": 2
-  }
-}

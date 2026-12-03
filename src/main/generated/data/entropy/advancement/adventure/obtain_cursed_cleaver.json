@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:adventure/voluntary_exile",
+  "criteria": {
+    "cursed_cleaver": {
+      "conditions": {
+        "items": [
+          {
+            "items": "entropy:cursed_cleaver"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.adventure.obtain_cursed_cleaver.description"
+    },
+    "icon": {
+      "id": "entropy:cursed_cleaver"
+    },
+    "title": {
+      "translate": "advancements.adventure.obtain_cursed_cleaver.title"
+    }
+  },
+  "requirements": [
+    [
+      "cursed_cleaver"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

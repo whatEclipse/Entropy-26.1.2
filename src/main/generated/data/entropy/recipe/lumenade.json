@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:sugar",
+    "minecraft:glass_bottle",
+    "entropy:lumen_slice",
+    "entropy:lumen_slice"
+  ],
+  "result": {
+    "id": "entropy:lumenade"
+  }
+}

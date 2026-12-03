@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "befoul:block/yellow_cushion"
+      "model": "entropy:block/yellow_cushion"
     }
   }
 }

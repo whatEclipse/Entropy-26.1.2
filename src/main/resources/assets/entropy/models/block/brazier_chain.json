@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "3": "block/chain"
+    "3": "block/iron_chain"
   },
   "elements": [
     {

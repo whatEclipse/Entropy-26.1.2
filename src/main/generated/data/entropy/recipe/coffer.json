@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": "minecraft:cobbled_deepslate",
+    "P": "#minecraft:planks"
+  },
+  "pattern": [
+    "PDP",
+    "D D",
+    "PDP"
+  ],
+  "result": {
+    "id": "entropy:coffer"
+  }
+}

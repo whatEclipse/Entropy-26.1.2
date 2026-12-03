@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "befoul:item/cursed_cleaver"
+    "layer0": "entropy:item/cursed_cleaver"
   }
 }

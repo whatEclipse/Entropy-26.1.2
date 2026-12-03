@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "befoul:item/steganographic_lens"
+    "layer0": "entropy:item/steganographic_lens"
   }
 }

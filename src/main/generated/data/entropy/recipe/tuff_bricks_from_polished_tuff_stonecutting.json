@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "entropy:polished_tuff",
+  "result": {
+    "id": "entropy:tuff_bricks"
+  }
+}

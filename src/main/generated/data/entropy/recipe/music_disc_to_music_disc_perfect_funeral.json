@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "minecraft:lilac",
+    "A": "minecraft:amethyst_shard",
+    "C": "#c:music_discs",
+    "P": "minecraft:phantom_membrane"
+  },
+  "pattern": [
+    " # ",
+    "ACA",
+    " P "
+  ],
+  "result": {
+    "id": "entropy:music_disc_perfect_funeral"
+  }
+}

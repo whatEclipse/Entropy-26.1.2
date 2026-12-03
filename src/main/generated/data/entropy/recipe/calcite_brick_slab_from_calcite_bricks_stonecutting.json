@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "entropy:calcite_bricks",
+  "result": {
+    "count": 2,
+    "id": "entropy:calcite_brick_slab"
+  }
+}

@@ -9,6 +9,7 @@ import net.minecraft.sounds.SoundEvent;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
+import net.minecraft.world.level.block.SoundType;
 
 public class EntropySounds {
 
@@ -20,6 +21,27 @@ public class EntropySounds {
     public static final SoundEvent RAT_MAID_PLUSHIE_HONK = create("block.rat_maid_plushie.honk");
     public static final SoundEvent STICKSHIFT_BAD_TO_THE_BONE = create("block.stickshift.bad_to_the_bone");
 
+    /** Datagen info for the block sounds below: subtitle key (nullable) and sound file ids (relative to assets/entropy/sounds). */
+    public record SoundData(String subtitle, String[] files) {}
+    public static final Map<SoundEvent, SoundData> BLOCK_SOUND_DATA = new LinkedHashMap<>();
+
+    public static final SoundType CUSHION = blockSoundType("cushion", 3, false);
+    public static final SoundEvent CUSHION_SEAT = createBlockSound("block.cushion.seat", "entropy.subtitles.block.cushion.seat",
+            "block/cushion/seat1", "block/cushion/seat2", "block/cushion/seat3");
+    public static final SoundType LUMEN = blockSoundType("lumen", 3, false);
+    public static final SoundEvent LUMEN_SHEAR = createBlockSound("block.lumen.shear", "entropy.subtitles.block.lumen.shear",
+            "block/lumen/shear1", "block/lumen/shear2");
+    public static final SoundType BOOK_STACK = blockSoundType("book_stack", 2, true);
+    public static final SoundType MOTH_SOURCE = blockSoundType("moth_source", 3, true);
+    public static final SoundEvent MOTH_BOTTLE_FILL = createBlockSound("item.moth_bottle.fill", "entropy.subtitles.item.moth_bottle.fill",
+            "block/moth_source/place1", "block/moth_source/place2", "block/moth_source/place3");
+    public static final SoundEvent MOTH_BOTTLE_EMPTY = createBlockSound("item.moth_bottle.empty", "entropy.subtitles.item.moth_bottle.empty",
+            "block/moth_source/place1", "block/moth_source/place2", "block/moth_source/place3");
+    // coffer (for when the coffer block is ported)
+    public static final SoundType COFFER = blockSoundType("coffer", 3, false);
+    public static final SoundEvent COFFER_OPEN = createBlockSound("block.coffer.open", "entropy.subtitles.block.coffer.open", "block/coffer/open");
+    public static final SoundEvent COFFER_CLOSE = createBlockSound("block.coffer.close", "entropy.subtitles.block.coffer.close", "block/coffer/close");
+
     public static final Holder.Reference<SoundEvent> DELIRIO = registerJukeBoxSong("delirio");
     public static final Holder.Reference<SoundEvent> I_WILL_NEVER_BE_ON_YOUR_SIDE_AGAIN = registerJukeBoxSong("i_will_never_be_on_your_side_again");
     public static final Holder.Reference<SoundEvent> PERFECT_FUNERAL = registerJukeBoxSong("perfect_funeral");
@@ -27,6 +49,30 @@ public class EntropySounds {
     public static Holder.Reference<SoundEvent> registerJukeBoxSong(String name){
         Identifier identifier = Identifier.fromNamespaceAndPath(Entropy.MOD_ID, name);
         return Registry.registerForHolder(BuiltInRegistries.SOUND_EVENT, identifier, SoundEvent.createVariableRangeEvent(identifier));
+    }
+
+    /** break/place use breakN files; step/hit/fall use stepN files (or breakN for everything when breakOnly). */
+    private static SoundType blockSoundType(String name, int breakCount, boolean breakOnly) {
+        String[] breakFiles = blockFiles(name, "break", breakCount);
+        String[] stepFiles = breakOnly ? breakFiles : blockFiles(name, "step", 3);
+        return new SoundType(1.0F, 1.0F,
+                createBlockSound("block." + name + ".break", "subtitles.block.generic.break", breakFiles),
+                createBlockSound("block." + name + ".step", "subtitles.block.generic.footsteps", stepFiles),
+                createBlockSound("block." + name + ".place", "subtitles.block.generic.place", breakFiles),
+                createBlockSound("block." + name + ".hit", "subtitles.block.generic.hit", stepFiles),
+                createBlockSound("block." + name + ".fall", null, stepFiles));
+    }
+
+    private static String[] blockFiles(String name, String kind, int count) {
+        String[] out = new String[count];
+        for (int i = 0; i < count; i++) out[i] = "block/" + name + "/" + kind + (i + 1);
+        return out;
+    }
+
+    private static SoundEvent createBlockSound(String path, String subtitle, String... files) {
+        SoundEvent event = create(path);
+        BLOCK_SOUND_DATA.put(event, new SoundData(subtitle, files));
+        return event;
     }
 
     private static SoundEvent create(String path) {

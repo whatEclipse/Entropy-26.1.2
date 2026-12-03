@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "entropy:rotten_lard",
+    "S": "minecraft:string"
+  },
+  "pattern": [
+    "S",
+    "#"
+  ],
+  "result": {
+    "id": "entropy:cursed_candle"
+  }
+}

@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "entropy:amethyst_pillar",
-  "result": {
-    "id": "entropy:amethyst_brick_wall",
-    "count": 1
-  }
-}

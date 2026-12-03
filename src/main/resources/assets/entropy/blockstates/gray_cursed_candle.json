@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "befoul:block/gray_cursed_candle"
+      "model": "entropy:block/gray_cursed_candle"
     }
   }
 }

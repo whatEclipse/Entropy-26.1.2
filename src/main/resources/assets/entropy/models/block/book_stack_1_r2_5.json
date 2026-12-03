@@ -1,6 +1,6 @@
 {
-  "parent": "befoul:block/template_book_stack_1_r2",
+  "parent": "entropy:block/template_book_stack_1_r2",
   "textures": {
-    "book": "befoul:block/book_stack_5"
+    "book": "entropy:block/book_stack_5"
   }
 }

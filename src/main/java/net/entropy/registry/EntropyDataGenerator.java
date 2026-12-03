@@ -1,8 +1,6 @@
 package net.entropy.registry;
 
-import net.entropy.datagen.EntropyJukeboxSongs;
-import net.entropy.datagen.EntropyRegistryDataProvider;
-import net.entropy.datagen.EntropySoundsProvider;
+import net.entropy.datagen.*;
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 import net.minecraft.core.RegistrySetBuilder;
@@ -15,6 +13,16 @@ public class EntropyDataGenerator implements DataGeneratorEntrypoint {
 
 		pack.addProvider(EntropyRegistryDataProvider::new);
 		pack.addProvider(EntropySoundsProvider::new);
+		pack.addProvider(EntropyBlockTagProvider::new);
+		pack.addProvider(EntropyItemTagProvider::new);
+		pack.addProvider(EntropyBlockLootProvider::new);
+		pack.addProvider(EntropyAdvancementProvider::new);
+		pack.addProvider(EntropyEntityTagProvider::new);
+		pack.addProvider(EntropyCleaverLootProvider::new);
+		pack.addProvider(EntropyRecipeProvider::new);
+		pack.addProvider(EntropyRawJsonProvider::new);
+
+
 	}
 
 	@Override

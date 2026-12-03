@@ -1,0 +1,32 @@
+{
+  "parent": "entropy:adventure/obtain_cursed_cleaver",
+  "criteria": {
+    "cursed_yarn": {
+      "conditions": {
+        "items": [
+          {
+            "items": "entropy:cursed_yarn"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.adventure.obtain_cursed_yarn.description"
+    },
+    "icon": {
+      "id": "entropy:cursed_yarn"
+    },
+    "title": {
+      "translate": "advancements.adventure.obtain_cursed_yarn.title"
+    }
+  },
+  "requirements": [
+    [
+      "cursed_yarn"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

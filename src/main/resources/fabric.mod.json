@@ -19,10 +19,10 @@
 			"net.entropy.Entropy"
 		],
 		"client": [
-			"net.entropy.EntropyClient"
+			"net.entropy.client.EntropyClient"
 		],
 		"fabric-datagen": [
-          "net.entropy.registry.EntropyDataGenerator"
+			"net.entropy.registry.EntropyDataGenerator"
 		]
 	},
 	"mixins": [

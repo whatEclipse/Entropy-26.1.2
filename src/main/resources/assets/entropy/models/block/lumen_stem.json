@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cross",
   "textures": {
-    "cross": "befoul:block/lumen_stem"
+    "cross": "entropy:block/lumen_stem"
   }
 }

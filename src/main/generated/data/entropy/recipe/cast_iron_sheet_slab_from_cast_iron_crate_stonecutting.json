@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "entropy:cast_iron_crate",
+  "result": {
+    "count": 2,
+    "id": "entropy:cast_iron_sheet_slab"
+  }
+}

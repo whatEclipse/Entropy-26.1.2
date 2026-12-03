@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:moss_carpet"
+  ],
+  "result": {
+    "id": "entropy:moss_layer"
+  }
+}

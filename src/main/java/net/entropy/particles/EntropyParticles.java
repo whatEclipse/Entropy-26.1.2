@@ -18,6 +18,12 @@ public class EntropyParticles {
 
     public static final SimpleParticleType BLOOD_BUBBLE_SPLATTER = create("blood_bubble_splatter", FabricParticleTypes.simple(true));
 
+    public static final SimpleParticleType WARDING_FLAME = create("warding_flame", FabricParticleTypes.simple());
+    public static final SimpleParticleType CURSED_FLAME = create("cursed_flame", FabricParticleTypes.simple());
+    public static final SimpleParticleType MOTH = create("moth", FabricParticleTypes.simple());
+    public static final SimpleParticleType LUNAR_MOTH = create("lunar_moth", FabricParticleTypes.simple());
+    public static final SimpleParticleType LUMEN_LIGHT_SPECK = create("lumen_light_speck", FabricParticleTypes.simple());
+
     public static final SimpleParticleType STUN = FabricParticleTypes.simple();
 
     private static SimpleParticleType create(String name, SimpleParticleType particle) {

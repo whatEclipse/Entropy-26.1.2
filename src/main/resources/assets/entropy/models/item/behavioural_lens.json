@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "befoul:item/behavioural_lens"
+    "layer0": "entropy:item/behavioural_lens"
   }
 }

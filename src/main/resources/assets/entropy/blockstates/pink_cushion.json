@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "befoul:block/pink_cushion"
+      "model": "entropy:block/pink_cushion"
     }
   }
 }

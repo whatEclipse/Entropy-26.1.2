@@ -21,6 +21,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.List;
+import net.entropy.items.weapons.CursedCleaverItem;
 
 public class Entropy implements ModInitializer {
 	public static final String MOD_ID = "entropy";
@@ -33,11 +34,15 @@ public class Entropy implements ModInitializer {
 		EntropyEntities.initialize();
 		EntropyParticles.initialize();
 		EntropyBlocks.initialize();
+		EntropyBlockEntities.initialize();
+		EntropyBlockExtras.initialize();
 		EntropySounds.initialize();
 		EntropyCreativeTab.initialize();
 		EntropyDataComponents.initialize();
 		EntropyEffects.initialize();
 		EntropyCriteria.initialize();
+		EntropyPotions.initialize();
+		CursedCleaverItem.registerEvents();
 		ContractKillHandler.register();
 
 		LootTableEvents.MODIFY.register(EntropyLootTableModifier::modifyLootTables);

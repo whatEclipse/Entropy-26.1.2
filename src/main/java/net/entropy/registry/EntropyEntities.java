@@ -14,6 +14,7 @@ import net.minecraft.world.entity.MobCategory;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
+import net.entropy.entity.SeatEntity;
 
 public class EntropyEntities {
 
@@ -33,6 +34,13 @@ public class EntropyEntities {
                     .updateInterval(20)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Entropy.MOD_ID, "thrown_atlan_trident"))
     ));
+
+    public static final EntityType<SeatEntity> SEAT = create("seat",
+            EntityType.Builder.<SeatEntity>of(SeatEntity::new, MobCategory.MISC)
+                    .sized(0.0F, 0.0F)
+                    .clientTrackingRange(10)
+                    .updateInterval(20)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Entropy.MOD_ID, "seat"))));
 
     private static <T extends EntityType<? extends Entity>> T create(String name, T entity) {
         ENTITIES.put(entity, Identifier.fromNamespaceAndPath(Entropy.MOD_ID, name));

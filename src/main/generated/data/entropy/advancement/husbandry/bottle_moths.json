@@ -1,0 +1,43 @@
+{
+  "parent": "entropy:husbandry/eat_lumen",
+  "criteria": {
+    "bottle_moths": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "entropy:peeled_lumen"
+              }
+            }
+          },
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": "minecraft:glass_bottle"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:item_used_on_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.husbandry.bottle_moths.description"
+    },
+    "icon": {
+      "id": "entropy:moth_bottle"
+    },
+    "title": {
+      "translate": "advancements.husbandry.bottle_moths.title"
+    }
+  },
+  "requirements": [
+    [
+      "bottle_moths"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

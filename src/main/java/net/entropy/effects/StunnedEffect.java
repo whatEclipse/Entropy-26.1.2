@@ -14,7 +14,7 @@ import net.minecraft.world.entity.Mob;
 
 public class StunnedEffect extends MobEffect {
 
-    public static final int DURATION_TICKS = 20;
+    public static final int DURATION_TICKS = 10;
     public StunnedEffect() {
         super(MobEffectCategory.HARMFUL, 0xE8D44D);
     }

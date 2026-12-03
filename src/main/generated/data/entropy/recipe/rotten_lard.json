@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "entropy:rotten_lard_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "entropy:rotten_lard"
+  }
+}

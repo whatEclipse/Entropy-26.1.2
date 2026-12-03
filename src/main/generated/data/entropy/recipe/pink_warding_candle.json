@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "warding_candle",
+  "ingredients": [
+    "minecraft:pink_dye",
+    [
+      "entropy:warding_candle",
+      "entropy:white_warding_candle",
+      "entropy:orange_warding_candle",
+      "entropy:magenta_warding_candle",
+      "entropy:light_blue_warding_candle",
+      "entropy:yellow_warding_candle",
+      "entropy:lime_warding_candle",
+      "entropy:gray_warding_candle",
+      "entropy:light_gray_warding_candle",
+      "entropy:cyan_warding_candle",
+      "entropy:purple_warding_candle",
+      "entropy:blue_warding_candle",
+      "entropy:brown_warding_candle",
+      "entropy:green_warding_candle",
+      "entropy:red_warding_candle",
+      "entropy:black_warding_candle"
+    ]
+  ],
+  "result": {
+    "id": "entropy:pink_warding_candle"
+  }
+}

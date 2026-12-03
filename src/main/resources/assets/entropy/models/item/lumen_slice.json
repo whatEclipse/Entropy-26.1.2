@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "befoul:item/lumen_slice"
+    "layer0": "entropy:item/lumen_slice"
   }
 }

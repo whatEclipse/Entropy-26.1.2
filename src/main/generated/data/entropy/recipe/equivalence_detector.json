@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "minecraft:cobblestone",
+    "A": "minecraft:amethyst_shard",
+    "Q": "minecraft:quartz",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    "#R#",
+    "AQA",
+    "#R#"
+  ],
+  "result": {
+    "id": "entropy:equivalence_detector"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "parent": "entropy:adventure/obtain_cursed_cleaver",
+  "criteria": {
+    "light_cursed_candle": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "#entropy:cursed_candles"
+              }
+            }
+          },
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": [
+                "minecraft:flint_and_steel",
+                "minecraft:fire_charge"
+              ]
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:item_used_on_block"
+    },
+    "light_warding_candle": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "#entropy:warding_candles"
+              }
+            }
+          },
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": [
+                "minecraft:flint_and_steel",
+                "minecraft:fire_charge"
+              ]
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:item_used_on_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.adventure.light_candle.description"
+    },
+    "icon": {
+      "id": "entropy:warding_candle"
+    },
+    "title": {
+      "translate": "advancements.adventure.light_candle.title"
+    }
+  },
+  "requirements": [
+    [
+      "light_cursed_candle",
+      "light_warding_candle"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

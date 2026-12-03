@@ -1,9 +1,237 @@
 {
+  "block.book_stack.break": {
+    "sounds": [
+      "entropy:block/book_stack/break1",
+      "entropy:block/book_stack/break2"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.book_stack.fall": {
+    "sounds": [
+      "entropy:block/book_stack/break1",
+      "entropy:block/book_stack/break2"
+    ],
+    "subtitle": "subtitles.entropy.block.book_stack.fall"
+  },
+  "block.book_stack.hit": {
+    "sounds": [
+      "entropy:block/book_stack/break1",
+      "entropy:block/book_stack/break2"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.book_stack.place": {
+    "sounds": [
+      "entropy:block/book_stack/break1",
+      "entropy:block/book_stack/break2"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.book_stack.step": {
+    "sounds": [
+      "entropy:block/book_stack/break1",
+      "entropy:block/book_stack/break2"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.coffer.break": {
+    "sounds": [
+      "entropy:block/coffer/break1",
+      "entropy:block/coffer/break2",
+      "entropy:block/coffer/break3"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.coffer.close": {
+    "sounds": [
+      "entropy:block/coffer/close"
+    ],
+    "subtitle": "entropy.subtitles.block.coffer.close"
+  },
+  "block.coffer.fall": {
+    "sounds": [
+      "entropy:block/coffer/step1",
+      "entropy:block/coffer/step2",
+      "entropy:block/coffer/step3"
+    ],
+    "subtitle": "subtitles.entropy.block.coffer.fall"
+  },
+  "block.coffer.hit": {
+    "sounds": [
+      "entropy:block/coffer/step1",
+      "entropy:block/coffer/step2",
+      "entropy:block/coffer/step3"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.coffer.open": {
+    "sounds": [
+      "entropy:block/coffer/open"
+    ],
+    "subtitle": "entropy.subtitles.block.coffer.open"
+  },
+  "block.coffer.place": {
+    "sounds": [
+      "entropy:block/coffer/break1",
+      "entropy:block/coffer/break2",
+      "entropy:block/coffer/break3"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.coffer.step": {
+    "sounds": [
+      "entropy:block/coffer/step1",
+      "entropy:block/coffer/step2",
+      "entropy:block/coffer/step3"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.cushion.break": {
+    "sounds": [
+      "entropy:block/cushion/break1",
+      "entropy:block/cushion/break2",
+      "entropy:block/cushion/break3"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.cushion.fall": {
+    "sounds": [
+      "entropy:block/cushion/step1",
+      "entropy:block/cushion/step2",
+      "entropy:block/cushion/step3"
+    ],
+    "subtitle": "subtitles.entropy.block.cushion.fall"
+  },
+  "block.cushion.hit": {
+    "sounds": [
+      "entropy:block/cushion/step1",
+      "entropy:block/cushion/step2",
+      "entropy:block/cushion/step3"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.cushion.place": {
+    "sounds": [
+      "entropy:block/cushion/break1",
+      "entropy:block/cushion/break2",
+      "entropy:block/cushion/break3"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.cushion.seat": {
+    "sounds": [
+      "entropy:block/cushion/seat1",
+      "entropy:block/cushion/seat2",
+      "entropy:block/cushion/seat3"
+    ],
+    "subtitle": "entropy.subtitles.block.cushion.seat"
+  },
+  "block.cushion.step": {
+    "sounds": [
+      "entropy:block/cushion/step1",
+      "entropy:block/cushion/step2",
+      "entropy:block/cushion/step3"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.lumen.break": {
+    "sounds": [
+      "entropy:block/lumen/break1",
+      "entropy:block/lumen/break2",
+      "entropy:block/lumen/break3"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.lumen.fall": {
+    "sounds": [
+      "entropy:block/lumen/step1",
+      "entropy:block/lumen/step2",
+      "entropy:block/lumen/step3"
+    ],
+    "subtitle": "subtitles.entropy.block.lumen.fall"
+  },
+  "block.lumen.hit": {
+    "sounds": [
+      "entropy:block/lumen/step1",
+      "entropy:block/lumen/step2",
+      "entropy:block/lumen/step3"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.lumen.place": {
+    "sounds": [
+      "entropy:block/lumen/break1",
+      "entropy:block/lumen/break2",
+      "entropy:block/lumen/break3"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.lumen.shear": {
+    "sounds": [
+      "entropy:block/lumen/shear1",
+      "entropy:block/lumen/shear2"
+    ],
+    "subtitle": "entropy.subtitles.block.lumen.shear"
+  },
+  "block.lumen.step": {
+    "sounds": [
+      "entropy:block/lumen/step1",
+      "entropy:block/lumen/step2",
+      "entropy:block/lumen/step3"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.moth_source.break": {
+    "sounds": [
+      "entropy:block/moth_source/break1",
+      "entropy:block/moth_source/break2",
+      "entropy:block/moth_source/break3"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.moth_source.fall": {
+    "sounds": [
+      "entropy:block/moth_source/break1",
+      "entropy:block/moth_source/break2",
+      "entropy:block/moth_source/break3"
+    ],
+    "subtitle": "subtitles.entropy.block.moth_source.fall"
+  },
+  "block.moth_source.hit": {
+    "sounds": [
+      "entropy:block/moth_source/break1",
+      "entropy:block/moth_source/break2",
+      "entropy:block/moth_source/break3"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.moth_source.place": {
+    "sounds": [
+      "entropy:block/moth_source/break1",
+      "entropy:block/moth_source/break2",
+      "entropy:block/moth_source/break3"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.moth_source.step": {
+    "sounds": [
+      "entropy:block/moth_source/break1",
+      "entropy:block/moth_source/break2",
+      "entropy:block/moth_source/break3"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
   "block.rat_maid_plushie.honk": {
     "sounds": [
       "entropy:rat_maid_plushie_honk"
     ],
     "subtitle": "subtitles.entropy.block.rat_maid_plushie.honk"
+  },
+  "block.stickshift.bad_to_the_bone": {
+    "sounds": [
+      "entropy:block/stickshift/bad_to_the_bone"
+    ],
+    "subtitle": "entropy.subtitles.block.stickshift.bad_to_the_bone"
   },
   "delirio": {
     "sounds": [
@@ -28,6 +256,22 @@
       }
     ],
     "subtitle": "entropy.subtitle.i_will_never_be_on_your_side_again_playing"
+  },
+  "item.moth_bottle.empty": {
+    "sounds": [
+      "entropy:block/moth_source/place1",
+      "entropy:block/moth_source/place2",
+      "entropy:block/moth_source/place3"
+    ],
+    "subtitle": "entropy.subtitles.item.moth_bottle.empty"
+  },
+  "item.moth_bottle.fill": {
+    "sounds": [
+      "entropy:block/moth_source/place1",
+      "entropy:block/moth_source/place2",
+      "entropy:block/moth_source/place3"
+    ],
+    "subtitle": "entropy.subtitles.item.moth_bottle.fill"
   },
   "item.scythe.hit": {
     "sounds": [

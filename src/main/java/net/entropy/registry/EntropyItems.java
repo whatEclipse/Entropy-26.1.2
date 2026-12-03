@@ -3,7 +3,7 @@ package net.entropy.registry;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import net.entropy.Entropy;
-import net.entropy.datagen.EntropyJukeboxSongs;
+import net.entropy.registry.EntropyJukeboxSongs;
 import net.entropy.foods.EntropyFoods;
 import net.entropy.items.contracts.ClosedContractItem;
 import net.entropy.items.contracts.OpenContractItem;
@@ -21,6 +21,18 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.component.WritableBookContent;
 import net.minecraft.world.level.block.Block;
+import java.util.EnumMap;
+import java.util.Map;
+import net.entropy.items.LensItem;
+import net.entropy.items.MothBottleItem;
+import net.entropy.items.weapons.CursedCleaverItem;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
+import net.minecraft.world.item.component.Consumable;
+import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.core.Direction;
+import net.minecraft.world.entity.EquipmentSlot;
 
 public class EntropyItems {
 
@@ -145,6 +157,70 @@ public class EntropyItems {
     public static final Item MANGROVE_BRANCH = registerBlockItem("mangrove_branch", EntropyBlocks.MANGROVE_BRANCH);
     public static final Item AQUARIUM_GLASS = registerBlockItem("aquarium_glass", EntropyBlocks.AQUARIUM_GLASS);
     public static final Item EQUIVALENCE_DETECTOR = registerBlockItem("equivalence_detector", EntropyBlocks.EQUIVALENCE_DETECTOR);
+
+    public static final Item LARD = registerItem("lard", properties -> new Item(properties));
+    public static final Item ROTTEN_LARD = registerItem("rotten_lard", properties -> new Item(properties));
+    public static final Item LUMEN_SLICE = registerItem("lumen_slice", properties -> new Item(properties
+            .food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3F).build(),
+                    Consumables.defaultFood().onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(EntropyEffects.LUMENANCE, 200))).build())));
+    public static final Item LUMENADE = registerItem("lumenade", properties -> new Item(properties.stacksTo(16)
+            .usingConvertsTo(Items.GLASS_BOTTLE)
+            .component(DataComponents.CONSUMABLE, Consumable.builder().animation(ItemUseAnimation.DRINK).consumeSeconds(1.6F)
+                    .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(EntropyEffects.LUMENANCE, 2400))).build())));
+    public static final Item CURSED_YARN = registerItem("cursed_yarn", properties -> new Item(properties));
+    public static final Item CURSED_CLEAVER = registerItem("cursed_cleaver", properties -> new CursedCleaverItem(properties.stacksTo(1)));
+    public static final Item MOTH_BOTTLE = registerItem("moth_bottle", properties -> new MothBottleItem(properties.stacksTo(16)));
+
+    // heads
+    public static final Item DROWNED_HEAD = registerHeadItem("drowned_head", EntropyBlocks.DROWNED_HEAD, EntropyBlocks.DROWNED_WALL_HEAD);
+    public static final Item HUSK_HEAD = registerHeadItem("husk_head", EntropyBlocks.HUSK_HEAD, EntropyBlocks.HUSK_WALL_HEAD);
+    public static final Item STRAY_SKULL = registerHeadItem("stray_skull", EntropyBlocks.STRAY_SKULL, EntropyBlocks.STRAY_WALL_SKULL);
+    public static final Item ZOMBIFIED_PIGLIN_HEAD = registerHeadItem("zombified_piglin_head", EntropyBlocks.ZOMBIFIED_PIGLIN_HEAD, EntropyBlocks.ZOMBIFIED_PIGLIN_WALL_HEAD);
+    public static final Item ZOMBIE_VILLAGER_HEAD = registerHeadItem("zombie_villager_head", EntropyBlocks.ZOMBIE_VILLAGER_HEAD, EntropyBlocks.ZOMBIE_VILLAGER_WALL_HEAD);
+    public static final Item WARDEN_HEAD = registerHeadItem("warden_head", EntropyBlocks.WARDEN_HEAD, EntropyBlocks.WARDEN_WALL_HEAD);
+    public static final Item HOGLIN_HEAD = registerWallHeadItem("hoglin_head", EntropyBlocks.HOGLIN_WALL_HEAD);
+    public static final Item ZOGLIN_HEAD = registerWallHeadItem("zoglin_head", EntropyBlocks.ZOGLIN_WALL_HEAD);
+
+    public static final Item COFFER = registerBlockItem("coffer", EntropyBlocks.COFFER);
+    public static final Item LENS = registerItem("lens", properties -> new LensItem(properties.stacksTo(1), 8048621, false));
+    public static final Item FOREBODING_LENS = registerItem("foreboding_lens", properties -> new LensItem(properties.stacksTo(1), 9817668, true));
+    public static final Item BEHAVIOURAL_LENS = registerItem("behavioural_lens", properties -> new LensItem(properties.stacksTo(1), 11027662, true));
+    public static final Item TRACKING_LENS = registerItem("tracking_lens", properties -> new LensItem(properties.stacksTo(1), 13833750, true));
+    public static final Item NOCTURNAL_LENS = registerItem("nocturnal_lens", properties -> new LensItem(properties.stacksTo(1), 5730254, true));
+    public static final Item STEGANOGRAPHIC_LENS = registerItem("steganographic_lens", properties -> new LensItem(properties.stacksTo(1), 15782988, true));
+
+    public static final Item LARD_BLOCK = registerBlockItem("lard_block", EntropyBlocks.LARD_BLOCK);
+    public static final Item ROTTEN_LARD_BLOCK = registerBlockItem("rotten_lard_block", EntropyBlocks.ROTTEN_LARD_BLOCK);
+    public static final Item LUMEN = registerBlockItem("lumen", EntropyBlocks.LUMEN);
+    public static final Item PEELED_LUMEN = registerBlockItem("peeled_lumen", EntropyBlocks.PEELED_LUMEN);
+    public static final Item LUMEN_STEM = registerBlockItem("lumen_stem", EntropyBlocks.LUMEN_STEM);
+    public static final Item WARDING_CANDLE = registerBlockItem("warding_candle", EntropyBlocks.WARDING_CANDLE);
+    public static final Item CURSED_CANDLE = registerBlockItem("cursed_candle", EntropyBlocks.CURSED_CANDLE);
+
+    public static final Map<DyeColor, Item> COLORED_WARDING_CANDLES = new EnumMap<>(DyeColor.class);
+    public static final Map<DyeColor, Item> COLORED_CURSED_CANDLES = new EnumMap<>(DyeColor.class);
+    public static final Map<DyeColor, Item> CUSHIONS = new EnumMap<>(DyeColor.class);
+
+    static {
+        for (DyeColor color : DyeColor.values()) {
+            String name = color.getName();
+            COLORED_WARDING_CANDLES.put(color, registerBlockItem(name + "_warding_candle", EntropyBlocks.COLORED_WARDING_CANDLES.get(color)));
+            COLORED_CURSED_CANDLES.put(color, registerBlockItem(name + "_cursed_candle", EntropyBlocks.COLORED_CURSED_CANDLES.get(color)));
+            CUSHIONS.put(color, registerBlockItem(name + "_cushion", EntropyBlocks.CUSHIONS.get(color)));
+        }
+    }
+
+    private static Item registerHeadItem(String name, Block standing, Block wall) {
+        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(Entropy.MOD_ID, name));
+        return Registry.register(BuiltInRegistries.ITEM, key, new StandingAndWallBlockItem(standing, wall, Direction.DOWN,
+                new Item.Properties().setId(key).rarity(Rarity.UNCOMMON).equippable(EquipmentSlot.HEAD)));
+    }
+
+    private static Item registerWallHeadItem(String name, Block wall) {
+        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(Entropy.MOD_ID, name));
+        return Registry.register(BuiltInRegistries.ITEM, key, new BlockItem(wall,
+                new Item.Properties().setId(key).rarity(Rarity.UNCOMMON).equippable(EquipmentSlot.HEAD)));
+    }
 
     private static Item registerItem(String name, Function<Item.Properties, Item> properties) {
         return Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(Entropy.MOD_ID, name),
