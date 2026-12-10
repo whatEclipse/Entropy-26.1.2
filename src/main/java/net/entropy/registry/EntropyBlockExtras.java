@@ -3,7 +3,6 @@ package net.entropy.registry;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.minecraft.world.level.block.Block;
 
-/** Fabric registry hooks for the ported blocks. Call {@link #initialize()} after EntropyBlocks. */
 public class EntropyBlockExtras {
     public static void initialize() {
         Block[] branches = {

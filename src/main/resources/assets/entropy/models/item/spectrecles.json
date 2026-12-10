@@ -1,15 +1,7 @@
 {
   "parent": "minecraft:item/generated",
-  "overrides": [
-    {
-      "model": "befoul:item/spectrecles_empty",
-      "predicate": {
-        "no_lens": 1
-      }
-    }
-  ],
   "textures": {
-    "layer0": "befoul:item/spectrecles",
-    "layer1": "befoul:item/spectrecles_overlay"
+    "layer0": "entropy:item/spectrecles",
+    "layer1": "entropy:item/spectrecles_overlay"
   }
 }

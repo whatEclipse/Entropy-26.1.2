@@ -1,10 +1,10 @@
 {
   "textures": [
-    "befoul:foreboding_hotspot_ring_0",
-    "befoul:foreboding_hotspot_ring_1",
-    "befoul:foreboding_hotspot_ring_2",
-    "befoul:foreboding_hotspot_ring_3",
-    "befoul:foreboding_hotspot_ring_4",
-    "befoul:foreboding_hotspot_ring_4"
+    "entropy:foreboding_hotspot_ring_0",
+    "entropy:foreboding_hotspot_ring_1",
+    "entropy:foreboding_hotspot_ring_2",
+    "entropy:foreboding_hotspot_ring_3",
+    "entropy:foreboding_hotspot_ring_4",
+    "entropy:foreboding_hotspot_ring_4"
   ]
 }

@@ -1,0 +1,86 @@
+{
+  "parent": "entropy:adventure/use_empty_spectrecles",
+  "criteria": {
+    "behavioural": {
+      "conditions": {
+        "lens": {
+          "items": "entropy:behavioural_lens"
+        }
+      },
+      "trigger": "entropy:using_spectrecles"
+    },
+    "foreboding": {
+      "conditions": {
+        "lens": {
+          "items": "entropy:foreboding_lens"
+        }
+      },
+      "trigger": "entropy:using_spectrecles"
+    },
+    "lens": {
+      "conditions": {
+        "lens": {
+          "items": "entropy:lens"
+        }
+      },
+      "trigger": "entropy:using_spectrecles"
+    },
+    "nocturnal": {
+      "conditions": {
+        "lens": {
+          "items": "entropy:nocturnal_lens"
+        }
+      },
+      "trigger": "entropy:using_spectrecles"
+    },
+    "steganographic": {
+      "conditions": {
+        "lens": {
+          "items": "entropy:steganographic_lens"
+        }
+      },
+      "trigger": "entropy:using_spectrecles"
+    },
+    "tracking": {
+      "conditions": {
+        "lens": {
+          "items": "entropy:tracking_lens"
+        }
+      },
+      "trigger": "entropy:using_spectrecles"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.adventure.use_all_lenses.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "entropy:spectrecles"
+    },
+    "title": {
+      "translate": "advancements.adventure.use_all_lenses.title"
+    }
+  },
+  "requirements": [
+    [
+      "lens"
+    ],
+    [
+      "foreboding"
+    ],
+    [
+      "behavioural"
+    ],
+    [
+      "tracking"
+    ],
+    [
+      "nocturnal"
+    ],
+    [
+      "steganographic"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

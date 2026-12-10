@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "befoul:block/lard_block"
+    "all": "entropy:block/lard_block"
   }
 }

@@ -25,10 +25,6 @@ import java.util.Map;
 import java.util.function.Supplier;
 import net.minecraft.world.item.Item;
 
-/**
- * Netherite-tier axe that blinds targets with obscurity and harvests lard / rotten lard / cursed yarn
- * from certain mobs (the entity tags decide which loot table applies).
- */
 public class CursedCleaverItem extends AxeItem {
     public CursedCleaverItem(Properties properties) {
         super(ToolMaterial.NETHERITE, 3.0F, -2.4F, properties);

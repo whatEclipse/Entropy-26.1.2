@@ -16,6 +16,13 @@ public class EntropyDataComponents {
                     .networkSynchronized(ContractSigners.STREAM_CODEC)
                     .build()
     );
+    public static final DataComponentType<net.entropy.items.SpectreclesLenses> SPECTRECLES_LENSES = Registry.register(
+            BuiltInRegistries.DATA_COMPONENT_TYPE,
+            Identifier.fromNamespaceAndPath(Entropy.MOD_ID, "spectrecles_lenses"),
+            DataComponentType.<net.entropy.items.SpectreclesLenses>builder()
+                    .persistent(net.entropy.items.SpectreclesLenses.CODEC)
+                    .networkSynchronized(net.entropy.items.SpectreclesLenses.STREAM_CODEC)
+                    .build());
 
     public static void initialize() {
     }

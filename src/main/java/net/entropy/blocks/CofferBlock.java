@@ -10,7 +10,6 @@ import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** A chest with its own sounds and block entity type; can still form double coffers like a chest. */
 public class CofferBlock extends ChestBlock {
     public static final MapCodec<CofferBlock> CODEC = RecordCodecBuilder.mapCodec(
             instance -> instance.group(propertiesCodec()).apply(instance, CofferBlock::new));
@@ -22,12 +21,6 @@ public class CofferBlock extends ChestBlock {
     @Override
     public MapCodec<? extends ChestBlock> codec() {
         return CODEC;
-    }
-
-    /** Coffers never merge: Befoul's double texture uses the old combined layout, which the split left/right models can't use. */
-    @Override
-    public boolean chestCanConnectTo(BlockState state) {
-        return false;
     }
 
     @Override

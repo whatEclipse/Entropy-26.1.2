@@ -65,10 +65,19 @@ public class LumenStemPlantBlock extends Block implements SimpleWaterloggedBlock
             ticks.scheduleTick(pos, this, 1);
         }
         // Nothing stem-like above anymore -> this segment becomes the tip again.
-        if (state.is(EntropyBlocks.LUMEN_STEM_PLANT) && direction == Direction.UP && !neighborState.is(EntropyTags.LUMEN_STEMS)) {
+        if (state.is(EntropyBlocks.LUMEN_STEM_PLANT) && direction == Direction.UP && !isAnyStem(neighborState)) {
             return EntropyBlocks.LUMEN_STEM.withPropertiesOf(state);
         }
         return super.updateShape(state, level, ticks, pos, direction, neighborPos, neighborState, random);
+    }
+
+    /** The main column: tip or body. Checked by block so it does not depend on the lumen_stems tag having been generated. */
+    public static boolean isMainStem(BlockState state) {
+        return state.is(EntropyBlocks.LUMEN_STEM) || state.is(EntropyBlocks.LUMEN_STEM_PLANT);
+    }
+
+    public static boolean isAnyStem(BlockState state) {
+        return isMainStem(state) || state.is(EntropyBlocks.ATTACHED_LUMEN_STEM) || state.is(EntropyTags.LUMEN_STEMS);
     }
 
     public boolean canPlantAt(LevelReader level, BlockPos pos) {

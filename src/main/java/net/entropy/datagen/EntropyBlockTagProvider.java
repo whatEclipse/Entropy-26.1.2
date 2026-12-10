@@ -56,7 +56,6 @@ public class EntropyBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
         return TagEntry.element(Identifier.parse(id));
     }
 
-    /** Tags that used to be hand-written JSON. Entries are plain ids so they don't need registry fields. */
     private void addGeneratedTags() {
         getOrCreateRawBuilder(tag("entropy:branches"))
                 .add(element("entropy:crimson_branch"))
@@ -104,6 +103,24 @@ public class EntropyBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
                 .add(element("entropy:moss_layer"));
 
         getOrCreateRawBuilder(tag("minecraft:mineable/axe"))
+                .add(element("entropy:crimson_branch"))
+                .add(element("entropy:warped_branch"))
+                .add(element("entropy:stripped_crimson_branch"))
+                .add(element("entropy:stripped_warped_branch"))
+                .add(element("entropy:oak_branch"))
+                .add(element("entropy:birch_branch"))
+                .add(element("entropy:spruce_branch"))
+                .add(element("entropy:jungle_branch"))
+                .add(element("entropy:acacia_branch"))
+                .add(element("entropy:dark_oak_branch"))
+                .add(element("entropy:mangrove_branch"))
+                .add(element("entropy:stripped_oak_branch"))
+                .add(element("entropy:stripped_birch_branch"))
+                .add(element("entropy:stripped_spruce_branch"))
+                .add(element("entropy:stripped_jungle_branch"))
+                .add(element("entropy:stripped_acacia_branch"))
+                .add(element("entropy:stripped_dark_oak_branch"))
+                .add(element("entropy:stripped_mangrove_branch"))
                 .add(element("entropy:giant_acorn_block"));
 
         getOrCreateRawBuilder(tag("minecraft:mineable/mangrove_logs_can_grow_through"))

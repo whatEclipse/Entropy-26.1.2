@@ -1,6 +1,9 @@
 {
   "variants": {
-    "": {
+    "regular_only=false": {
+      "model": "entropy:block/moth_source"
+    },
+    "regular_only=true": {
       "model": "entropy:block/moth_source"
     }
   }

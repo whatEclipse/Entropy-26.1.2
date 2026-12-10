@@ -1,0 +1,89 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": "gui",
+        "model": {
+          "type": "minecraft:condition",
+          "property": "minecraft:has_component",
+          "component": "entropy:spectrecles_lenses",
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "entropy:item/spectrecles",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -1
+              },
+              {
+                "type": "minecraft:custom_model_data",
+                "index": 0,
+                "default": -1
+              }
+            ]
+          },
+          "on_false": {
+            "type": "minecraft:model",
+            "model": "entropy:item/spectrecles_empty"
+          }
+        }
+      },
+      {
+        "when": [
+          "firstperson_lefthand",
+          "thirdperson_lefthand"
+        ],
+        "model": {
+          "type": "minecraft:condition",
+          "property": "minecraft:has_component",
+          "component": "entropy:spectrecles_lenses",
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "entropy:item/spectrecles_in_left_hand",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -1
+              },
+              {
+                "type": "minecraft:custom_model_data",
+                "index": 0,
+                "default": -1
+              }
+            ]
+          },
+          "on_false": {
+            "type": "minecraft:model",
+            "model": "entropy:item/empty_spectrecles_in_left_hand"
+          }
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:condition",
+      "property": "minecraft:has_component",
+      "component": "entropy:spectrecles_lenses",
+      "on_true": {
+        "type": "minecraft:model",
+        "model": "entropy:item/spectrecles_in_right_hand",
+        "tints": [
+          {
+            "type": "minecraft:constant",
+            "value": -1
+          },
+          {
+            "type": "minecraft:custom_model_data",
+            "index": 0,
+            "default": -1
+          }
+        ]
+      },
+      "on_false": {
+        "type": "minecraft:model",
+        "model": "entropy:item/empty_spectrecles_in_right_hand"
+      }
+    }
+  }
+}

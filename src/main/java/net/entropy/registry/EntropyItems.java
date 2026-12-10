@@ -3,7 +3,7 @@ package net.entropy.registry;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import net.entropy.Entropy;
-import net.entropy.registry.EntropyJukeboxSongs;
+import net.entropy.datagen.EntropyJukeboxSongs;
 import net.entropy.foods.EntropyFoods;
 import net.entropy.items.contracts.ClosedContractItem;
 import net.entropy.items.contracts.OpenContractItem;
@@ -178,8 +178,13 @@ public class EntropyItems {
     public static final Item ZOMBIFIED_PIGLIN_HEAD = registerHeadItem("zombified_piglin_head", EntropyBlocks.ZOMBIFIED_PIGLIN_HEAD, EntropyBlocks.ZOMBIFIED_PIGLIN_WALL_HEAD);
     public static final Item ZOMBIE_VILLAGER_HEAD = registerHeadItem("zombie_villager_head", EntropyBlocks.ZOMBIE_VILLAGER_HEAD, EntropyBlocks.ZOMBIE_VILLAGER_WALL_HEAD);
     public static final Item WARDEN_HEAD = registerHeadItem("warden_head", EntropyBlocks.WARDEN_HEAD, EntropyBlocks.WARDEN_WALL_HEAD);
+    public static final Item BLOT_HEAD = registerHeadItem("blot_head", EntropyBlocks.BLOT_HEAD, EntropyBlocks.BLOT_WALL_HEAD);
     public static final Item HOGLIN_HEAD = registerWallHeadItem("hoglin_head", EntropyBlocks.HOGLIN_WALL_HEAD);
     public static final Item ZOGLIN_HEAD = registerWallHeadItem("zoglin_head", EntropyBlocks.ZOGLIN_WALL_HEAD);
+
+    public static final Item INK = registerBlockItem("ink", EntropyBlocks.INK);
+    public static final Item INK_DIPPED_CHURRO = registerItem("ink_dipped_churro", properties -> new Item(properties
+            .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.8F).build(), Consumables.defaultFood().build())));
 
     public static final Item COFFER = registerBlockItem("coffer", EntropyBlocks.COFFER);
     public static final Item LENS = registerItem("lens", properties -> new LensItem(properties.stacksTo(1), 8048621, false));
@@ -188,6 +193,7 @@ public class EntropyItems {
     public static final Item TRACKING_LENS = registerItem("tracking_lens", properties -> new LensItem(properties.stacksTo(1), 13833750, true));
     public static final Item NOCTURNAL_LENS = registerItem("nocturnal_lens", properties -> new LensItem(properties.stacksTo(1), 5730254, true));
     public static final Item STEGANOGRAPHIC_LENS = registerItem("steganographic_lens", properties -> new LensItem(properties.stacksTo(1), 15782988, true));
+    public static final Item SPECTRECLES = registerItem("spectrecles", p -> new net.entropy.items.SpectreclesItem(p.stacksTo(1)));
 
     public static final Item LARD_BLOCK = registerBlockItem("lard_block", EntropyBlocks.LARD_BLOCK);
     public static final Item ROTTEN_LARD_BLOCK = registerBlockItem("rotten_lard_block", EntropyBlocks.ROTTEN_LARD_BLOCK);

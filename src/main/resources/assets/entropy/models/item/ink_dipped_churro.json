@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "befoul:item/ink_dipped_churro"
+    "layer0": "entropy:item/ink_dipped_churro"
   }
 }

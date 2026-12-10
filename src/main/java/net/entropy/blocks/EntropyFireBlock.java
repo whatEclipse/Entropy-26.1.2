@@ -2,7 +2,14 @@ package net.entropy.blocks;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.entropy.attachment.FireType;
+import net.entropy.registry.EntropyAttachments;
+import net.entropy.registry.EntropyDamageTypes;
 import net.entropy.registry.EntropyTags;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.InsideBlockEffectApplier;
+import net.minecraft.world.level.Level;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -14,8 +21,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * Warding fire (burns on lard blocks) and cursed fire (burns on rotten lard blocks).
- * The custom burning behaviour on entities (a per-entity fire type + blot conversion) is NOT implemented yet,
- * so entities currently take normal fire damage.
+ * Entities inside get the matching fire type attachment (see EntityMixin) and are ignited/hurt.
  */
 public class EntropyFireBlock extends BaseFireBlock {
     public static final MapCodec<EntropyFireBlock> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
@@ -58,5 +64,17 @@ public class EntropyFireBlock extends BaseFireBlock {
     @Override
     protected boolean canBurn(BlockState state) {
         return true;
+    }
+
+    // SIGNATURE GUESS (26.1): BlockBehaviour#entityInside(BlockState, Level, BlockPos, Entity, InsideBlockEffectApplier, boolean)
+    @Override
+    protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity,
+                                InsideBlockEffectApplier applier, boolean intersects) {
+        if (!(level instanceof ServerLevel server)) return;
+        {
+            entity.setAttached(EntropyAttachments.FIRE_TYPE, warding ? FireType.WARDING : FireType.CURSED);
+            entity.igniteForSeconds(8.0F);
+            entity.hurtServer(server, EntropyDamageTypes.source(level, warding ? EntropyDamageTypes.WARDING_FIRE : EntropyDamageTypes.CURSED_FIRE), 2.0F);
+        }
     }
 }

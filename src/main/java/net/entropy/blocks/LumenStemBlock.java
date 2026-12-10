@@ -2,7 +2,6 @@ package net.entropy.blocks;
 
 import com.mojang.serialization.MapCodec;
 import net.entropy.registry.EntropyBlocks;
-import net.entropy.registry.EntropyTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -63,7 +62,7 @@ public class LumenStemBlock extends LumenStemPlantBlock {
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         Direction attachedTo = context.getClickedFace().getOpposite();
         BlockState adjacent = context.getLevel().getBlockState(context.getClickedPos().relative(attachedTo));
-        if (attachedTo.getAxis().isHorizontal() && adjacent.is(EntropyBlocks.LUMEN_STEM)) {
+        if (attachedTo.getAxis().isHorizontal() && isMainStem(adjacent)) {
             return EntropyBlocks.ATTACHED_LUMEN_STEM.defaultBlockState()
                     .setValue(WATERLOGGED, context.getLevel().getFluidState(context.getClickedPos()).getType() == Fluids.WATER)
                     .setValue(AttachedLumenStemBlock.FACING, attachedTo)
@@ -79,7 +78,7 @@ public class LumenStemBlock extends LumenStemPlantBlock {
             ticks.scheduleTick(pos, this, 1);
         }
         // Another stem segment above -> this one is part of the column now.
-        if (state.is(EntropyBlocks.LUMEN_STEM) && direction == Direction.UP && neighborState.is(EntropyTags.LUMEN_STEMS)) {
+        if (state.is(EntropyBlocks.LUMEN_STEM) && direction == Direction.UP && isAnyStem(neighborState)) {
             return EntropyBlocks.LUMEN_STEM_PLANT.withPropertiesOf(state);
         }
         return super.updateShape(state, level, ticks, pos, direction, neighborPos, neighborState, random);

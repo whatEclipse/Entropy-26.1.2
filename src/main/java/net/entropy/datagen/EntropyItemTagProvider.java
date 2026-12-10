@@ -48,6 +48,9 @@ public class EntropyItemTagProvider extends FabricTagsProvider.ItemTagsProvider 
                 .add(TagEntry.optionalTag(Identifier.parse("minecraft:axes")))
                 .add(element("entropy:scythe"));
 
+        getOrCreateRawBuilder(tag("farmersdelight:knife"))
+                .add(element("entropy:cursed_cleaver"));
+
         getOrCreateRawBuilder(tag("entropy:branches"))
                 .add(element("entropy:crimson_branch"))
                 .add(element("entropy:warped_branch"))
@@ -107,6 +110,9 @@ public class EntropyItemTagProvider extends FabricTagsProvider.ItemTagsProvider 
 
         getOrCreateRawBuilder(tag("minecraft:swords"))
                 .add(element("entropy:shark_tooth_cleaver"));
+
+        getOrCreateRawBuilder(tag("minecraft:axes"))
+                .add(element("entropy:cursed_cleaver"));
 
         getOrCreateRawBuilder(tag("minecraft:trident"))
                 .add(element("entropy:atlan_trident"));

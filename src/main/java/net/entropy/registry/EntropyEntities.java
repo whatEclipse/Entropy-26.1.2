@@ -15,6 +15,8 @@ import net.minecraft.world.entity.MobCategory;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import net.entropy.entity.SeatEntity;
+import net.entropy.entity.BlotEntity;
+import net.entropy.entity.BlotHeadEntity;
 
 public class EntropyEntities {
 
@@ -41,6 +43,19 @@ public class EntropyEntities {
                     .clientTrackingRange(10)
                     .updateInterval(20)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Entropy.MOD_ID, "seat"))));
+
+    public static final EntityType<BlotEntity> BLOT = create("blot",
+            EntityType.Builder.<BlotEntity>of(BlotEntity::new, MobCategory.CREATURE)
+                    .sized(0.75F, 1.5F)
+                    .clientTrackingRange(10)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Entropy.MOD_ID, "blot"))));
+
+    public static final EntityType<BlotHeadEntity> BLOT_HEAD = create("blot_head",
+            EntityType.Builder.<BlotHeadEntity>of(BlotHeadEntity::new, MobCategory.MISC)
+                    .sized(0.75F, 0.4375F)
+                    .fireImmune()
+                    .clientTrackingRange(10)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Entropy.MOD_ID, "blot_head"))));
 
     private static <T extends EntityType<? extends Entity>> T create(String name, T entity) {
         ENTITIES.put(entity, Identifier.fromNamespaceAndPath(Entropy.MOD_ID, name));

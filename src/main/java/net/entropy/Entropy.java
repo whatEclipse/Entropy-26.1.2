@@ -8,6 +8,8 @@ import net.entropy.registry.*;
 import net.entropy.loottable.EntropyLootTableModifier;
 import net.entropy.network.WitnessSignPayload;
 import net.entropy.sounds.EntropySounds;
+import net.entropy.util.SpectreclesNetworking;
+import net.entropy.world.EntropyWorldgen;
 import net.fabricmc.api.ModInitializer;
 
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
@@ -22,6 +24,8 @@ import org.slf4j.LoggerFactory;
 
 import java.util.List;
 import net.entropy.items.weapons.CursedCleaverItem;
+import net.entropy.entity.BlotEntity;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 
 public class Entropy implements ModInitializer {
 	public static final String MOD_ID = "entropy";
@@ -39,11 +43,21 @@ public class Entropy implements ModInitializer {
 		EntropySounds.initialize();
 		EntropyCreativeTab.initialize();
 		EntropyDataComponents.initialize();
+		EntropyAttachments.initialize();
+		net.entropy.util.SkullIgnition.register();
+		net.entropy.util.InkyState.register();
+		net.entropy.util.HiddenSignText.register();
+		net.entropy.world.EntropyWorldgen.register();
+		net.entropy.util.SkullIgnition.registerDispenser();
 		EntropyEffects.initialize();
 		EntropyCriteria.initialize();
 		EntropyPotions.initialize();
+		EntropyPoiTypes.initialize();
+		FabricDefaultAttributeRegistry.register(EntropyEntities.BLOT, BlotEntity.createAttributes());
 		CursedCleaverItem.registerEvents();
 		ContractKillHandler.register();
+		EntropyWorldgen.register();
+		SpectreclesNetworking.register();
 
 		LootTableEvents.MODIFY.register(EntropyLootTableModifier::modifyLootTables);
 

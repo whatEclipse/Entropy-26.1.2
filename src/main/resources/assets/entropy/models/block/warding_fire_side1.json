@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/template_fire_side",
   "textures": {
-    "fire": "befoul:block/warding_fire_1"
+    "fire": "entropy:block/warding_fire_1"
   }
 }

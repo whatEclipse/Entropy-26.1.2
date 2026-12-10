@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/template_fire_floor",
   "textures": {
-    "fire": "befoul:block/cursed_fire_0"
+    "fire": "entropy:block/cursed_fire_0"
   }
 }

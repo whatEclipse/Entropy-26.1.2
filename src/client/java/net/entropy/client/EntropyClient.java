@@ -1,8 +1,12 @@
 package net.entropy.client;
 
+import net.entropy.client.blot.BlotHeadEntityRenderer;
+import net.entropy.client.blot.BlotModel;
+import net.entropy.client.blot.BlotRenderer;
 import net.entropy.client.gui.ClosedContractScreen;
 import net.entropy.client.gui.ContractWitnessScreen;
 import net.entropy.client.gui.OpenContractScreen;
+import net.entropy.client.spectrecles.SpectreclesClient;
 import net.entropy.datacomponents.ContractSigners;
 import net.entropy.registry.EntropyDataComponents;
 import net.entropy.entity.BloodScytheRenderer;
@@ -26,9 +30,12 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.entropy.client.skull.EntropySkullModels;
 
+import static net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer;
+
 public class EntropyClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		SpectreclesClient.init();
 		EntropyParticlesClient.registerFactories();
 		UseItemCallback.EVENT.register((player, world, hand) -> {
 			ItemStack stack = player.getItemInHand(hand);
@@ -59,10 +66,14 @@ public class EntropyClient implements ClientModInitializer {
 		ParticleProviderRegistry.getInstance().register(EntropyParticles.WARDING_FLAME, FlameParticle.Provider::new);
 		ParticleProviderRegistry.getInstance().register(EntropyParticles.CURSED_FLAME, FlameParticle.Provider::new);
 		EntityRendererRegistry.register(EntropyEntities.SEAT, NoopRenderer::new);
+		CofferRenderer.registerLayers();
 		BlockEntityRenderers.register(EntropyBlockEntities.COFFER, CofferRenderer::new);
 		EntropySkullModels.register();
 		EntityRendererRegistry.register(EntropyEntities.BLOOD_SCYTHE, BloodScytheRenderer::new);
 		EntityRendererRegistry.register(EntropyEntities.THROWN_ATLAN_TRIDENT, ThrownAtlanTridentRenderer::new);
+		registerModelLayer(BlotRenderer.LAYER, BlotModel::createBodyLayer);
+		EntityRendererRegistry.register(EntropyEntities.BLOT, BlotRenderer::new);
+		EntityRendererRegistry.register(EntropyEntities.BLOT_HEAD, BlotHeadEntityRenderer::new);
 
 	}
 }

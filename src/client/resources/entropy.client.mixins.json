@@ -3,8 +3,24 @@
 	"package": "net.entropy.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
+		"EffectsInInventoryMixin",
 		"SkullBlockRendererMixin",
-		"ExampleClientMixin"
+		"ExampleClientMixin",
+		"AbstractSignEditScreenMixin",
+		"AbstractSignRendererMixin",
+		"EntityRendererMixin",
+		"GuiMixin",
+		"CameraMixin",
+		"FogRendererMixin",
+		"ScreenEffectRendererMixin",
+		"EntityRenderStateMixin",
+		"EntityRendererFireMixin",
+		"FlameFeatureRendererMixin",
+		"ItemInHandRendererMixin",
+		"ClientTooltipComponentMixin",
+		"LocalPlayerMixin",
+		"LightmapRenderStateExtractorMixin",
+		"ParticleEngineMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

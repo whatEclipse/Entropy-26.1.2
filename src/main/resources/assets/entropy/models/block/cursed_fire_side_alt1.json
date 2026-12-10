@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/template_fire_side_alt",
   "textures": {
-    "fire": "befoul:block/cursed_fire_1"
+    "fire": "entropy:block/cursed_fire_1"
   }
 }

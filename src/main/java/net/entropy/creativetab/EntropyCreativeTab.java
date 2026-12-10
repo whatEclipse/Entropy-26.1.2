@@ -3,6 +3,7 @@ package net.entropy.creativetab;
 import net.entropy.Entropy;
 import net.entropy.registry.EntropyEnchantments;
 import net.entropy.registry.EntropyItems;
+import net.entropy.registry.EntropyPotions;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
@@ -14,6 +15,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 
@@ -120,6 +122,7 @@ public class EntropyCreativeTab {
                 output.accept(EntropyItems.SHARK_TOOTH_CLEAVER);
                 output.accept(EntropyItems.SCYTHE);
                 output.accept(EntropyItems.ATLAN_TRIDENT);
+
                 output.accept(EntropyItems.LARD);
                 output.accept(EntropyItems.ROTTEN_LARD);
                 output.accept(EntropyItems.LARD_BLOCK);
@@ -130,12 +133,15 @@ public class EntropyCreativeTab {
                 output.accept(EntropyItems.LUMEN_SLICE);
                 output.accept(EntropyItems.MOTH_BOTTLE);
                 output.accept(EntropyItems.COFFER);
+                output.accept(EntropyItems.INK);
+                output.accept(EntropyItems.INK_DIPPED_CHURRO);
                 output.accept(EntropyItems.DROWNED_HEAD);
                 output.accept(EntropyItems.HUSK_HEAD);
                 output.accept(EntropyItems.STRAY_SKULL);
                 output.accept(EntropyItems.ZOMBIFIED_PIGLIN_HEAD);
                 output.accept(EntropyItems.ZOMBIE_VILLAGER_HEAD);
                 output.accept(EntropyItems.WARDEN_HEAD);
+                output.accept(EntropyItems.BLOT_HEAD);
                 output.accept(EntropyItems.HOGLIN_HEAD);
                 output.accept(EntropyItems.ZOGLIN_HEAD);
                 output.accept(EntropyItems.LUMENADE);
@@ -147,6 +153,8 @@ public class EntropyCreativeTab {
                 output.accept(EntropyItems.TRACKING_LENS);
                 output.accept(EntropyItems.NOCTURNAL_LENS);
                 output.accept(EntropyItems.STEGANOGRAPHIC_LENS);
+                output.accept(EntropyItems.SPECTRECLES);
+                output.accept(net.entropy.items.SpectreclesItem.getAllLensesStack(EntropyItems.SPECTRECLES));
                 output.accept(EntropyItems.WARDING_CANDLE);
                 EntropyItems.COLORED_WARDING_CANDLES.values().forEach(item -> output.accept(item));
                 output.accept(EntropyItems.CURSED_CANDLE);
@@ -166,6 +174,14 @@ public class EntropyCreativeTab {
                 mutable1.set(reeling, 1);
                 reelingBook.set(DataComponents.STORED_ENCHANTMENTS, mutable1.toImmutable());
                 output.accept(reelingBook);
+
+                for (Holder<net.minecraft.world.item.alchemy.Potion> potion : java.util.List.of(EntropyPotions.FOULNESS, EntropyPotions.LONG_FOULNESS)) {
+                    output.accept(PotionContents.createItemStack(Items.POTION, potion));
+                    output.accept(PotionContents.createItemStack(Items.SPLASH_POTION, potion));
+                    output.accept(PotionContents.createItemStack(Items.LINGERING_POTION, potion));
+                    output.accept(PotionContents.createItemStack(Items.TIPPED_ARROW, potion));
+                }
+
 
             }))
             .build();

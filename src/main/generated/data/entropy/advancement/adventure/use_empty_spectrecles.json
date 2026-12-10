@@ -1,0 +1,30 @@
+{
+  "parent": "entropy:adventure/obtain_cursed_yarn",
+  "criteria": {
+    "no_lens": {
+      "conditions": {
+        "lens": {
+          "count": 0
+        }
+      },
+      "trigger": "entropy:using_spectrecles"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.adventure.use_empty_spectrecles.description"
+    },
+    "icon": {
+      "id": "entropy:spectrecles"
+    },
+    "title": {
+      "translate": "advancements.adventure.use_empty_spectrecles.title"
+    }
+  },
+  "requirements": [
+    [
+      "no_lens"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

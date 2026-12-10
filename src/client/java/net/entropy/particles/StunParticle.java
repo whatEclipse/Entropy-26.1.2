@@ -30,7 +30,6 @@ public class StunParticle extends SingleQuadParticle {
     @Override
     public void tick() {
         super.tick();
-        // fade out over the last 5 ticks
         if (this.age > this.lifetime - 5) {
             this.alpha = Math.max(0.0F, (this.lifetime - this.age) / 5.0F);
         }

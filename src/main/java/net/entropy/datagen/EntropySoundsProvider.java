@@ -21,7 +21,6 @@ public class EntropySoundsProvider extends FabricSoundsProvider {
 
     @Override
     protected void configure(HolderLookup.Provider registryLookup, SoundExporter exporter) {
-        // Music discs (streamed)
         exporter.add(EntropySounds.DELIRIO, SoundTypeBuilder.of(EntropySounds.DELIRIO.value())
                 .subtitle("entropy.subtitle.delirio_playing")
                 .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(id("delirio")).stream(true)));
@@ -34,7 +33,6 @@ public class EntropySoundsProvider extends FabricSoundsProvider {
                 .subtitle("entropy.subtitle.i_will_never_be_on_your_side_again_playing")
                 .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(id("i_will_never_be_on_your_side_again")).stream(true)));
 
-        // Scythe
         exporter.add(EntropySounds.ITEM_SCYTHE_HIT, SoundTypeBuilder.of(EntropySounds.ITEM_SCYTHE_HIT)
                 .subtitle("entropy.subtitles.item.scythe.hit")
                 .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(id("item/scythe_hit"))));
@@ -48,7 +46,26 @@ public class EntropySoundsProvider extends FabricSoundsProvider {
                 .subtitle("entropy.subtitles.entity.blood_scythe.hit")
                 .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(id("entity/blood_scythe_hit"))));
 
-        // Blocks
+        exporter.add(EntropySounds.ITEM_SPECTRECLES_INSERT_LENS, SoundTypeBuilder.of(EntropySounds.ITEM_SPECTRECLES_INSERT_LENS)
+                .subtitle("entropy.subtitles.item.spectrecles.insert_lens")
+                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(id("item/spectrecles/insert_lens1")))
+                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(id("item/spectrecles/insert_lens2"))));
+        exporter.add(EntropySounds.ITEM_SPECTRECLES_REMOVE_LENS, SoundTypeBuilder.of(EntropySounds.ITEM_SPECTRECLES_REMOVE_LENS)
+                .subtitle("entropy.subtitles.item.spectrecles.remove_lens")
+                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(id("item/spectrecles/remove_lens"))));
+        exporter.add(EntropySounds.ITEM_SPECTRECLES_STOP_USING, SoundTypeBuilder.of(EntropySounds.ITEM_SPECTRECLES_STOP_USING)
+                .subtitle("entropy.subtitles.item.spectrecles.stop_using")
+                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(id("item/spectrecles/stop_using"))));
+        exporter.add(EntropySounds.ITEM_SPECTRECLES_SWAP_LENS, SoundTypeBuilder.of(EntropySounds.ITEM_SPECTRECLES_SWAP_LENS)
+                .subtitle("entropy.subtitles.item.spectrecles.swap_lens")
+                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(id("item/spectrecles/swap_lens1")))
+                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(id("item/spectrecles/swap_lens2")))
+                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(id("item/spectrecles/swap_lens3"))));
+        exporter.add(EntropySounds.ITEM_SPECTRECLES_USE, SoundTypeBuilder.of(EntropySounds.ITEM_SPECTRECLES_USE)
+                .subtitle("entropy.subtitles.item.spectrecles.use")
+                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(id("item/spectrecles/use1")))
+                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(id("item/spectrecles/use2"))));
+
         exporter.add(EntropySounds.RAT_MAID_PLUSHIE_HONK, SoundTypeBuilder.of(EntropySounds.RAT_MAID_PLUSHIE_HONK)
                 .subtitle("subtitles.entropy.block.rat_maid_plushie.honk")
                 .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(id("rat_maid_plushie_honk"))));
@@ -57,7 +74,6 @@ public class EntropySoundsProvider extends FabricSoundsProvider {
                 .subtitle("entropy.subtitles.block.stickshift.bad_to_the_bone")
                 .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(id("block/stickshift/bad_to_the_bone"))));
 
-        // Block sounds (cushion, lumen, book stack, moth source, coffer, moth bottle)
         EntropySounds.BLOCK_SOUND_DATA.forEach((event, data) -> {
             SoundTypeBuilder builder = SoundTypeBuilder.of(event);
             if (data.subtitle() != null) builder.subtitle(data.subtitle());

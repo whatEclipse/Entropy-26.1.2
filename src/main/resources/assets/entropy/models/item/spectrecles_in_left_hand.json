@@ -1,8 +1,8 @@
 {
 	"credit": "Model by Luxintrus",
 	"textures": {
-		"0": "befoul:item/spectrecles_model",
-		"particle": "befoul:item/spectrecles_model"
+		"0": "entropy:item/spectrecles_model",
+		"particle": "entropy:item/spectrecles_model"
 	},
 	"elements": [
 		{

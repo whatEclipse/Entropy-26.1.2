@@ -63,7 +63,12 @@ import net.entropy.blocks.EntropySkullTypes;
 import net.minecraft.world.level.block.SkullBlock;
 import net.minecraft.world.level.block.WallSkullBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityType;
+import net.minecraft.world.level.block.AbstractCandleBlock;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.level.gameevent.GameEvent;
+import net.entropy.blocks.InkBlock;
 
 public class EntropyBlocks {
 
@@ -497,11 +502,13 @@ public class EntropyBlocks {
             EquivalenceDetectorBlock::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.STONE));
 
+    // ---------- candles ----------
     public static final Block WARDING_CANDLE = candle("warding_candle", Blocks.CANDLE);
     public static final Block CURSED_CANDLE = candle("cursed_candle", WARDING_CANDLE);
     public static final Map<DyeColor, Block> COLORED_WARDING_CANDLES = new EnumMap<>(DyeColor.class);
     public static final Map<DyeColor, Block> COLORED_CURSED_CANDLES = new EnumMap<>(DyeColor.class);
 
+    // ---------- cushions ----------
     public static final Map<DyeColor, Block> CUSHIONS = new EnumMap<>(DyeColor.class);
 
     static {
@@ -518,6 +525,7 @@ public class EntropyBlocks {
                             .sound(EntropySounds.CUSHION)));
         }
     }
+
     public static final Block LARD_BLOCK = registerBlock("lard_block", Block::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.4F).sound(SoundType.HONEY_BLOCK));
     public static final Block ROTTEN_LARD_BLOCK = registerBlock("rotten_lard_block", Block::new,
@@ -541,10 +549,7 @@ public class EntropyBlocks {
     public static final Block ATTACHED_LUMEN_STEM = registerBlock("attached_lumen_stem", AttachedLumenStemBlock::new,
             BlockBehaviour.Properties.ofFullCopy(LUMEN_STEM_PLANT));
     public static final Block LUMEN_LIGHT = registerBlock("lumen_light", LumenLightBlock::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.LIGHT)
-                    .lightLevel(state -> 15)
-                    .noLootTable()
-                    .pushReaction(PushReaction.DESTROY));
+            BlockBehaviour.Properties.ofFullCopy(Blocks.LIGHT).lightLevel(state -> 15).noLootTable());
 
     public static final Block DROWNED_HEAD = skull("drowned_head", EntropySkullTypes.DROWNED);
     public static final Block DROWNED_WALL_HEAD = wallSkull("drowned_wall_head", EntropySkullTypes.DROWNED, DROWNED_HEAD);
@@ -557,12 +562,17 @@ public class EntropyBlocks {
     public static final Block ZOMBIE_VILLAGER_HEAD = skull("zombie_villager_head", EntropySkullTypes.ZOMBIE_VILLAGER);
     public static final Block ZOMBIE_VILLAGER_WALL_HEAD = wallSkull("zombie_villager_wall_head", EntropySkullTypes.ZOMBIE_VILLAGER, ZOMBIE_VILLAGER_HEAD);
     public static final Block WARDEN_HEAD = skull("warden_head", EntropySkullTypes.WARDEN);
-    public static final Block WARDEN_WALL_HEAD = wallSkull("warden_wall_head", EntropySkullTypes.WARDEN, WARDEN_HEAD);
-
+    public static final Block WARDEN_WALL_HEAD = wallSkull("warden_wall_head", EntropySkullTypes.WARDEN_WALL, WARDEN_HEAD);
+    public static final Block BLOT_HEAD = skull("blot_head", EntropySkullTypes.BLOT);
+    public static final Block BLOT_WALL_HEAD = wallSkull("blot_wall_head", EntropySkullTypes.BLOT, BLOT_HEAD);
     public static final Block HOGLIN_WALL_HEAD = registerBlock("hoglin_wall_head",
             props -> new WallSkullBlock(EntropySkullTypes.HOGLIN, props), skullProperties());
     public static final Block ZOGLIN_WALL_HEAD = registerBlock("zoglin_wall_head",
             props -> new WallSkullBlock(EntropySkullTypes.ZOGLIN, props), skullProperties());
+
+    public static final Block INK = registerBlock("ink", InkBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).randomTicks().strength(0.5F)
+                    .sound(SoundType.HONEY_BLOCK).dynamicShape().noOcclusion());
 
     public static final Block COFFER = registerBlock("coffer", CofferBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).noOcclusion().strength(3.5F, 1200.0F)
@@ -589,12 +599,14 @@ public class EntropyBlocks {
     }
 
     private static void addSkullBlockEntitySupport() {
-        FabricBlockEntityType skullType = (FabricBlockEntityType) BlockEntityType.SKULL;
+        var accessor = (net.entropy.mixin.BlockEntityTypeAccessor) (Object) BlockEntityType.SKULL;
+        java.util.Set<Block> valid = new java.util.HashSet<>(accessor.entropy$getValidBlocks());
         for (Block block : new Block[]{DROWNED_HEAD, DROWNED_WALL_HEAD, HUSK_HEAD, HUSK_WALL_HEAD, STRAY_SKULL, STRAY_WALL_SKULL,
                 ZOMBIFIED_PIGLIN_HEAD, ZOMBIFIED_PIGLIN_WALL_HEAD, ZOMBIE_VILLAGER_HEAD, ZOMBIE_VILLAGER_WALL_HEAD,
-                WARDEN_HEAD, WARDEN_WALL_HEAD, HOGLIN_WALL_HEAD, ZOGLIN_WALL_HEAD}) {
-            skullType.addValidBlock(block);
+                WARDEN_HEAD, WARDEN_WALL_HEAD, BLOT_HEAD, BLOT_WALL_HEAD, HOGLIN_WALL_HEAD, ZOGLIN_WALL_HEAD}) {
+            valid.add(block);
         }
+        accessor.entropy$setValidBlocks(valid);
     }
 
     private static BlockBehaviour.Properties fireProperties(MapColor color) {
@@ -621,8 +633,27 @@ public class EntropyBlocks {
                 Identifier.fromNamespaceAndPath(Entropy.MOD_ID, name));
         return Registry.register(BuiltInRegistries.BLOCK, key, factory.apply(properties.setId(key)));
     }
-
     private static void registerBlockEvents() {
+        // flint and steel / fire charge light our candles
+        UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
+            var stack = player.getItemInHand(hand);
+            boolean flint = stack.is(Items.FLINT_AND_STEEL);
+            if (!flint && !stack.is(Items.FIRE_CHARGE)) return InteractionResult.PASS;
+            var pos = hit.getBlockPos();
+            var state = level.getBlockState(pos);
+            if (!(state.getBlock() instanceof EntropyCandleBlock)
+                    || state.getValue(AbstractCandleBlock.LIT) || state.getValue(BlockStateProperties.WATERLOGGED)) {
+                return InteractionResult.PASS;
+            }
+            if (!level.isClientSide()) {
+                level.playSound(null, pos, flint ? SoundEvents.FLINTANDSTEEL_USE : SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS,
+                        1.0F, level.getRandom().nextFloat() * 0.4F + 0.8F);
+                level.setBlock(pos, state.setValue(AbstractCandleBlock.LIT, true), Block.UPDATE_ALL_IMMEDIATE);
+                level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
+                if (flint) stack.hurtAndBreak(1, player, hand); else if (!player.getAbilities().instabuild) stack.shrink(1);
+            }
+            return InteractionResult.SUCCESS;
+        });
         UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
             if (player.isShiftKeyDown() && player.getItemInHand(hand).is(Items.BOOK)) {
                 InteractionResult result = BookStackBlock.placeBookStack(player, level, hand, hit);

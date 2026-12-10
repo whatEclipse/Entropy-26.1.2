@@ -24,6 +24,16 @@ public class EntropyParticles {
     public static final SimpleParticleType LUNAR_MOTH = create("lunar_moth", FabricParticleTypes.simple());
     public static final SimpleParticleType LUMEN_LIGHT_SPECK = create("lumen_light_speck", FabricParticleTypes.simple());
 
+    public static final SimpleParticleType FALLING_INK = create("falling_ink", FabricParticleTypes.simple());
+    public static final SimpleParticleType INK_SPLAT = create("ink_splat", FabricParticleTypes.simple());
+
+    public static final SimpleParticleType HOTSPOT_RING_FOREBODING = create("foreboding_hotspot_ring", FabricParticleTypes.simple());
+    public static final SimpleParticleType HOTSPOT_RING_BEHAVIOURAL = create("behavioural_hotspot_ring", FabricParticleTypes.simple());
+    public static final SimpleParticleType HOTSPOT_BUBBLE_FOREBODING = create("foreboding_hotspot_bubble", FabricParticleTypes.simple());
+    public static final SimpleParticleType HOTSPOT_BUBBLE_BEHAVIOURAL = create("behavioural_hotspot_bubble", FabricParticleTypes.simple());
+    public static final SimpleParticleType TRACKING_FOOTSTEP_TARGET = create("tracking_footstep_target", FabricParticleTypes.simple());
+    public static final SimpleParticleType TRACKING_FOOTSTEP_INVISIBLE = create("tracking_footstep_invisible", FabricParticleTypes.simple());
+
     public static final SimpleParticleType STUN = FabricParticleTypes.simple();
 
     private static SimpleParticleType create(String name, SimpleParticleType particle) {

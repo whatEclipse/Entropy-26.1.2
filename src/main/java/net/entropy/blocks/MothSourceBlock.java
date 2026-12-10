@@ -20,6 +20,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -30,8 +32,22 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class MothSourceBlock extends Block {
     public static final MapCodec<MothSourceBlock> CODEC = simpleCodec(MothSourceBlock::new);
 
+    /** Set when the source was placed while sneaking: it then only emits regular moths, never lunar ones. */
+    public static final BooleanProperty REGULAR_ONLY = BooleanProperty.create("regular_only");
+
     public MothSourceBlock(Properties properties) {
         super(properties);
+        registerDefaultState(stateDefinition.any().setValue(REGULAR_ONLY, false));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(REGULAR_ONLY);
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        return defaultBlockState().setValue(REGULAR_ONLY, context.isSecondaryUseActive());
     }
 
     @Override
@@ -41,13 +57,17 @@ public class MothSourceBlock extends Block {
 
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        spawnMothParticles(level, pos, Vec3.atBottomCenterOf(pos).add(0.0, 0.9, 0.0), random, true);
+        spawnMothParticles(level, pos, Vec3.atBottomCenterOf(pos).add(0.0, 0.9, 0.0), random, true, state.getValue(REGULAR_ONLY));
     }
 
     public static void spawnMothParticles(Level level, BlockPos pos, Vec3 at, RandomSource random, boolean fromSource) {
+        spawnMothParticles(level, pos, at, random, fromSource, false);
+    }
+
+    public static void spawnMothParticles(Level level, BlockPos pos, Vec3 at, RandomSource random, boolean fromSource, boolean regularOnly) {
         double chance = fromSource ? 0.2 : 0.1;
         if (random.nextFloat() < chance && isDarkEnoughForMoths(level, pos)) {
-            var type = (isNight(level) && random.nextFloat() < 0.75F) ? EntropyParticles.LUNAR_MOTH : EntropyParticles.MOTH;
+            var type = (!regularOnly && isNight(level) && random.nextFloat() < 0.75F) ? EntropyParticles.LUNAR_MOTH : EntropyParticles.MOTH;
             level.addParticle(type, at.x, at.y, at.z, 0.0, 0.0, 0.0);
         }
     }

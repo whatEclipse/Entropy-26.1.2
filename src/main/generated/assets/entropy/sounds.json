@@ -227,6 +227,13 @@
     ],
     "subtitle": "subtitles.entropy.block.rat_maid_plushie.honk"
   },
+  "block.skulls.skull_summon": {
+    "sounds": [
+      "entropy:block/skulls/skull_summon1",
+      "entropy:block/skulls/skull_summon2"
+    ],
+    "subtitle": "entropy.subtitles.block.skulls.skull_summon"
+  },
   "block.stickshift.bad_to_the_bone": {
     "sounds": [
       "entropy:block/stickshift/bad_to_the_bone"
@@ -247,6 +254,69 @@
       "entropy:entity/blood_scythe_hit"
     ],
     "subtitle": "entropy.subtitles.entity.blood_scythe.hit"
+  },
+  "entity.blot.burst": {
+    "sounds": [
+      "entropy:entity/blot/burst"
+    ],
+    "subtitle": "entropy.subtitles.entity.blot.burst"
+  },
+  "entity.blot.cast_spell": {
+    "sounds": [
+      "entropy:entity/blot/cast_spell"
+    ],
+    "subtitle": "entropy.subtitles.entity.blot.cast_spell"
+  },
+  "entity.blot.convert": {
+    "sounds": [
+      "entropy:entity/blot/convert1",
+      "entropy:entity/blot/convert2"
+    ],
+    "subtitle": "entropy.subtitles.entity.blot.convert"
+  },
+  "entity.blot.death": {
+    "sounds": [
+      "entropy:entity/blot/death1",
+      "entropy:entity/blot/death2"
+    ],
+    "subtitle": "entropy.subtitles.entity.blot.death"
+  },
+  "entity.blot.hurt": {
+    "sounds": [
+      "entropy:entity/blot/hurt1",
+      "entropy:entity/blot/hurt2",
+      "entropy:entity/blot/hurt3",
+      "entropy:entity/blot/hurt4"
+    ],
+    "subtitle": "entropy.subtitles.entity.blot.hurt"
+  },
+  "entity.blot.idle": {
+    "sounds": [
+      "entropy:entity/blot/idle1",
+      "entropy:entity/blot/idle2",
+      "entropy:entity/blot/idle3",
+      "entropy:entity/blot/idle4"
+    ],
+    "subtitle": "entropy.subtitles.entity.blot.idle"
+  },
+  "entity.blot.inflate": {
+    "sounds": [
+      "entropy:entity/blot/inflate1",
+      "entropy:entity/blot/inflate2"
+    ],
+    "subtitle": "entropy.subtitles.entity.blot.inflate"
+  },
+  "entity.blot.pickup": {
+    "sounds": [
+      "entropy:entity/blot/pickup"
+    ],
+    "subtitle": "entropy.subtitles.entity.blot.pickup"
+  },
+  "entity.blot.prepare_throw": {
+    "sounds": [
+      "entropy:entity/blot/prepare_throw"
+    ],
+    "subtitle": "entropy.subtitles.entity.blot.prepare_throw"
   },
   "i_will_never_be_on_your_side_again": {
     "sounds": [
@@ -285,6 +355,40 @@
       "entropy:item/scythe_spewing_2"
     ],
     "subtitle": "entropy.subtitles.item.scythe.spewing"
+  },
+  "item.spectrecles.insert_lens": {
+    "sounds": [
+      "entropy:item/spectrecles/insert_lens1",
+      "entropy:item/spectrecles/insert_lens2"
+    ],
+    "subtitle": "entropy.subtitles.item.spectrecles.insert_lens"
+  },
+  "item.spectrecles.remove_lens": {
+    "sounds": [
+      "entropy:item/spectrecles/remove_lens"
+    ],
+    "subtitle": "entropy.subtitles.item.spectrecles.remove_lens"
+  },
+  "item.spectrecles.stop_using": {
+    "sounds": [
+      "entropy:item/spectrecles/stop_using"
+    ],
+    "subtitle": "entropy.subtitles.item.spectrecles.stop_using"
+  },
+  "item.spectrecles.swap_lens": {
+    "sounds": [
+      "entropy:item/spectrecles/swap_lens1",
+      "entropy:item/spectrecles/swap_lens2",
+      "entropy:item/spectrecles/swap_lens3"
+    ],
+    "subtitle": "entropy.subtitles.item.spectrecles.swap_lens"
+  },
+  "item.spectrecles.use": {
+    "sounds": [
+      "entropy:item/spectrecles/use1",
+      "entropy:item/spectrecles/use2"
+    ],
+    "subtitle": "entropy.subtitles.item.spectrecles.use"
   },
   "perfect_funeral": {
     "sounds": [

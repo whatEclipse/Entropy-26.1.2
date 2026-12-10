@@ -1,6 +1,7 @@
 package net.entropy.datagen;
 
 import net.entropy.Entropy;
+import net.entropy.items.SpectreclesItem;
 import net.entropy.registry.EntropyBlocks;
 import net.entropy.registry.EntropyItems;
 import net.entropy.registry.EntropyTags;
@@ -22,6 +23,11 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.Items;
+import net.entropy.advancement.UsingSpectreclesTrigger;
+import net.entropy.registry.EntropyCriteria;
+import net.minecraft.advancements.criterion.MinMaxBounds;
+import net.minecraft.world.item.Item;
+import java.util.Optional;
 
 import java.util.function.Consumer;
 import java.util.concurrent.CompletableFuture;
@@ -94,7 +100,31 @@ public class EntropyAdvancementProvider extends FabricAdvancementProvider {
                                 .setBlock(BlockPredicate.Builder.block().of(blocks, BlockTags.SIGNS)),
                         ItemPredicate.Builder.item().of(items, EntropyItems.LUMEN_SLICE)))
                 .save(writer, id("husbandry/add_hidden_text_to_sign").toString());
+        AdvancementHolder emptySpec = Advancement.Builder.advancement()
+                .parent(id("adventure/obtain_cursed_yarn"))
+                .display(EntropyItems.SPECTRECLES, text("adventure.use_empty_spectrecles.title"),
+                        text("adventure.use_empty_spectrecles.description"), null, AdvancementType.TASK, true, true, false)
+                .addCriterion("no_lens", EntropyCriteria.USING_SPECTRECLES.createCriterion(
+                        new UsingSpectreclesTrigger.TriggerInstance(Optional.empty(),
+                                ItemPredicate.Builder.item().withCount(MinMaxBounds.Ints.exactly(0)).build())))
+                .save(writer, id("adventure/use_empty_spectrecles").toString());
+
+        var allLenses = Advancement.Builder.advancement().parent(emptySpec)
+                .display(EntropyItems.SPECTRECLES,
+                        text("adventure.use_all_lenses.title"), text("adventure.use_all_lenses.description"),
+                        null, AdvancementType.GOAL, true, true, false);
+        Item[] lenses = {EntropyItems.LENS, EntropyItems.FOREBODING_LENS, EntropyItems.BEHAVIOURAL_LENS,
+                EntropyItems.TRACKING_LENS, EntropyItems.NOCTURNAL_LENS, EntropyItems.STEGANOGRAPHIC_LENS};
+        String[] names = {"lens", "foreboding", "behavioural", "tracking", "nocturnal", "steganographic"};
+        for (int i = 0; i < lenses.length; i++) {
+            allLenses.addCriterion(names[i], EntropyCriteria.USING_SPECTRECLES.createCriterion(
+                    new UsingSpectreclesTrigger.TriggerInstance(Optional.empty(),
+                            ItemPredicate.Builder.item().of(items, lenses[i]).build())));
+        }
+        allLenses.requirements(AdvancementRequirements.Strategy.AND).save(writer, id("adventure/use_all_lenses").toString());
+
     }
+
 
     @Override
     public String getName() {

@@ -13,10 +13,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** Lit warding candles stop natural monster spawning within 16 blocks. */
 @Mixin(NaturalSpawner.class)
 public abstract class NaturalSpawnerMixin {
-    // "Postition" is a typo in Mojang's own name; the second spelling is kept in case it gets fixed.
     @Inject(method = {"isValidSpawnPostitionForType", "isValidSpawnPositionForType"}, at = @At("RETURN"), cancellable = true, require = 0)
     private static void entropy$wardSpawning(ServerLevel level, MobCategory category, StructureManager structures,
                                              ChunkGenerator generator, MobSpawnSettings.SpawnerData data,

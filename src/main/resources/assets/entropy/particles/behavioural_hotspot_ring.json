@@ -1,10 +1,10 @@
 {
   "textures": [
-    "befoul:behavioural_hotspot_ring_0",
-    "befoul:behavioural_hotspot_ring_1",
-    "befoul:behavioural_hotspot_ring_2",
-    "befoul:behavioural_hotspot_ring_3",
-    "befoul:behavioural_hotspot_ring_4",
-    "befoul:behavioural_hotspot_ring_4"
+    "entropy:behavioural_hotspot_ring_0",
+    "entropy:behavioural_hotspot_ring_1",
+    "entropy:behavioural_hotspot_ring_2",
+    "entropy:behavioural_hotspot_ring_3",
+    "entropy:behavioural_hotspot_ring_4",
+    "entropy:behavioural_hotspot_ring_4"
   ]
 }
