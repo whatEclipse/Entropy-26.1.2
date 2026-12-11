@@ -8,7 +8,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
-/** Tag keys: blocks (candles, cushions, lumen, lard), items, and entity types. */
 public class EntropyTags {
     public static final TagKey<Block> WARDING_CANDLES = block("warding_candles");
     public static final TagKey<Block> CURSED_CANDLES = block("cursed_candles");
@@ -18,11 +17,15 @@ public class EntropyTags {
     public static final TagKey<Block> LUMEN_STEM_PLACEABLE = block("lumen_stem_placeable");
     public static final TagKey<Block> WARDING_FIRE_BASE_BLOCKS = block("warding_fire_base_blocks");
     public static final TagKey<Block> CURSED_FIRE_BASE_BLOCKS = block("cursed_fire_base_blocks");
+    public static final TagKey<Block> LIGHTNING_RODS = block("lightning_rods");
 
     public static final TagKey<Item> WARDING_CANDLE_ITEMS = item("warding_candles");
     public static final TagKey<Item> CURSED_CANDLE_ITEMS = item("cursed_candles");
     public static final TagKey<Item> CUSHION_ITEMS = item("cushions");
     public static final TagKey<Item> LUMEN_ITEMS = item("lumens");
+    public static final TagKey<Item> REPAIRS_ELYSIUM_ARMOR = item("repairs_elysium_armor");
+    public static final TagKey<Item> ELYSIUM_ARMOUR_TAG = item("elysium_armor");
+
 
     public static final TagKey<EntityType<?>> CONVERTS_TO_BLOT = entity("converts_to_blot");
     public static final TagKey<EntityType<?>> DROPS_CURSED_YARN = entity("drops_cursed_yarn");

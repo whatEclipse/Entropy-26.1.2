@@ -7,7 +7,6 @@ import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.resources.Identifier;
 
-/** Looks up the soul / warding / cursed fire sprites from the same atlas the vanilla fire sprite lives in. */
 public final class EntropyFireSprites {
     private EntropyFireSprites() {}
 

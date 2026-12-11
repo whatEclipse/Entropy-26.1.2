@@ -2,7 +2,7 @@ package net.entropy.client.spectrecles;
 
 import it.unimi.dsi.fastutil.longs.Long2LongMap;
 import it.unimi.dsi.fastutil.longs.Long2LongOpenHashMap;
-import net.entropy.particles.EntropyParticles;
+import net.entropy.registry.EntropyParticles;
 import net.entropy.registry.EntropyItems;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;

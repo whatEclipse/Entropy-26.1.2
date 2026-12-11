@@ -1,0 +1,202 @@
+package net.entropy.items.weapons;
+
+import net.entropy.blockentities.GravitatorBlockEntity;
+import net.entropy.entity.projectile.CheirosiphonFlameEntity;
+import net.entropy.network.AirblastPayload;
+import net.entropy.attachment.HeatState;
+import net.entropy.registry.*;
+import net.entropy.sounds.EntropySounds;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
+import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemUseAnimation;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+
+public class CheirosiphonItem extends Item {
+    public static final int MAX_HEAT = 100;
+    private static final int MAX_USE_TICKS = 999_999_990;
+
+    public CheirosiphonItem(Properties properties) {
+        super(properties);
+    }
+
+    @Override
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
+        if ((player.isCreative() || hasFireCharge(player)) && !player.isInWater() && !isOverheated(player)) {
+            player.startUsingItem(hand);
+            if (!level.isClientSide()) {
+                startHeating(player);
+                consumeFireCharge(player);
+            }
+            return InteractionResult.CONSUME;
+        }
+        return InteractionResult.FAIL;
+    }
+
+    @Override
+    public int getUseDuration(ItemStack stack, LivingEntity user) {
+        return MAX_USE_TICKS;
+    }
+
+    @Override
+    public ItemUseAnimation getUseAnimation(ItemStack stack) {
+        return ItemUseAnimation.NONE;
+    }
+
+    @Override
+    public void onUseTick(Level level, LivingEntity user, ItemStack stack, int remainingUseDuration) {
+        if (!(level instanceof ServerLevel serverLevel)) return;
+
+        if (remainingUseDuration % 2 == 0) {
+            serverLevel.playSound(null, user.getX(), user.getY(), user.getZ(), EntropySounds.CHEIROSIPHON_LOOP, SoundSource.PLAYERS, 1.0F, 1.0F);
+        }
+
+        if (user instanceof Player player && isOverheated(player)) {
+            serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 1.0F, 1.0F);
+            var key = player.getUsedItemHand() == InteractionHand.MAIN_HAND
+                    ? EntropyDamageTypes.CHEIROSIPHON_OVERHEAT_MAIN_HAND : EntropyDamageTypes.CHEIROSIPHON_OVERHEAT;
+            player.stopUsingItem();
+            player.hurtServer(serverLevel, EntropyDamageTypes.source(serverLevel, key), 1.0F);
+            player.igniteForSeconds(6.0F);
+            return;
+        }
+
+        if (remainingUseDuration % 120 == 0 && user instanceof Player player) {
+            if (!player.isCreative() && !hasFireCharge(player) || user.isInWater()) {
+                serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 1.0F, 1.0F);
+                player.stopUsingItem();
+                return;
+            }
+            consumeFireCharge(player);
+        }
+
+        CheirosiphonFlameEntity flame = new CheirosiphonFlameEntity(EntropyEntities.CHEIROSIPHON_FLAME, level);
+        flame.setOwner(user);
+        flame.setPos(user.getX(), user.getEyeY() - 0.1 - flame.getBbHeight() / 2.0, user.getZ());
+        flame.shoot(user, 30.0F, 1.0F);
+        serverLevel.addFreshEntity(flame);
+    }
+
+    public void airBlast(ServerLevel level, Player user) {
+        Vec3 look = user.getLookAngle();
+        for (Entity e : level.getEntities(user, user.getBoundingBox().expandTowards(look.scale(4.0)))) {
+            e.clearFire();
+            e.hurtServer(level, EntropyDamageTypes.source(level, EntropyDamageTypes.CHEIROSIPHON_BLAST, user), 1.0F);
+            GravitatorBlockEntity.pushEntity(look.multiply(3.0, 1.5, 3.0), e);
+        }
+        user.getCooldowns().addCooldown(user.getMainHandItem(), 20);
+
+        Vec3 spawn = user.getEyePosition().add(look);
+        level.playSound(null, spawn.x, spawn.y, spawn.z, EntropySounds.CHEIROSIPHON_BLAST, SoundSource.PLAYERS, 1.0F, 1.0F);
+        for (int i = 1; i <= 3; i++) {
+            Vec3 v = look.scale(0.45 * (i / 3.0));
+            level.sendParticles(EntropyParticles.MAGNETIC_PULSE, spawn.x, spawn.y, spawn.z, 0, v.x, v.y, v.z, 1.0);
+        }
+    }
+
+    private static boolean hasFireCharge(Player player) {
+        var inventory = player.getInventory();
+        for (int i = 0; i < inventory.getContainerSize(); i++) {
+            if (inventory.getItem(i).is(Items.FIRE_CHARGE)) return true;
+        }
+        return false;
+    }
+
+    private static void consumeFireCharge(Player player) {
+        if (player.isCreative()) return;
+        var inventory = player.getInventory();
+        for (int i = 0; i < inventory.getContainerSize(); i++) {
+            ItemStack stack = inventory.getItem(i);
+            if (stack.is(Items.FIRE_CHARGE)) {
+                stack.shrink(1);
+                return;
+            }
+        }
+    }
+
+    public static boolean isOverheated(Player player) {
+        return player.getAttachedOrElse(EntropyAttachments.HEAT, HeatState.IDLE).overheated();
+    }
+
+    private static void startHeating(Player player) {
+        HeatState state = player.getAttachedOrElse(EntropyAttachments.HEAT, HeatState.IDLE);
+        if (!state.active()) {
+            player.setAttached(EntropyAttachments.HEAT, new HeatState(true, 0, false));
+        }
+    }
+
+    private static InteractionHand handHolding(Player player) {
+        if (player.getMainHandItem().is(EntropyItems.CHEIROSIPHON)) return InteractionHand.MAIN_HAND;
+        if (player.getOffhandItem().is(EntropyItems.CHEIROSIPHON)) return InteractionHand.OFF_HAND;
+        return null;
+    }
+
+    private static void tickHeat(ServerPlayer player) {
+        HeatState state = player.getAttachedOrElse(EntropyAttachments.HEAT, HeatState.IDLE);
+        if (!state.active()) return;
+
+        InteractionHand hand = handHolding(player);
+        boolean using = hand != null && hand == player.getUsedItemHand() && player.isUsingItem();
+        long time = player.level().getGameTime();
+
+        int heat;
+        if (using) {
+            heat = state.heat() + (hand == InteractionHand.MAIN_HAND ? 1 : 2);
+        } else if (hand == InteractionHand.MAIN_HAND) {
+            heat = state.heat() - (int) (time % 2L);
+        } else {
+            heat = state.heat() - (time % 3L == 0L ? 0 : 1);
+        }
+
+        HeatState next;
+        if (heat <= 0 && !using) {
+            next = HeatState.IDLE;
+        } else {
+            next = new HeatState(true, heat, state.overheated() || heat >= MAX_HEAT);
+        }
+        if (!next.equals(state)) {
+            player.setAttached(EntropyAttachments.HEAT, next);
+        }
+    }
+
+    public static void init() {
+        PayloadTypeRegistry.serverboundPlay().register(AirblastPayload.TYPE, AirblastPayload.STREAM_CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(AirblastPayload.TYPE, (payload, context) ->
+                context.server().execute(() -> {
+                    ServerPlayer player = context.player();
+                    ItemStack held = player.getMainHandItem();
+                    if (held.is(EntropyItems.CHEIROSIPHON)
+                            && !player.getCooldowns().isOnCooldown(held)
+                            && !isOverheated(player)) {
+                        ((CheirosiphonItem) EntropyItems.CHEIROSIPHON).airBlast((ServerLevel) player.level(), player);
+                    }
+                }));
+
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+                tickHeat(player);
+            }
+        });
+
+        AttackBlockCallback.EVENT.register((player, level, hand, pos, direction) ->
+                player.getMainHandItem().is(EntropyItems.CHEIROSIPHON) ? InteractionResult.FAIL : InteractionResult.PASS);
+        AttackEntityCallback.EVENT.register((player, level, hand, entity, hitResult) ->
+                player.getMainHandItem().is(EntropyItems.CHEIROSIPHON) ? InteractionResult.FAIL : InteractionResult.PASS);
+    }
+}

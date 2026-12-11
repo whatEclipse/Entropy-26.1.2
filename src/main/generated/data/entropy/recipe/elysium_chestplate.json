@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "entropy:elysium_ingot",
+  "base": "minecraft:diamond_chestplate",
+  "result": {
+    "id": "entropy:elysium_chestplate"
+  },
+  "template": "entropy:elysium_upgrade_smithing_template"
+}

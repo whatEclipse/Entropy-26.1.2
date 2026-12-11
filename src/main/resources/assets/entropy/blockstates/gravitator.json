@@ -1,0 +1,119 @@
+{
+  "variants": {
+    "elysium_power=0,facing=down": {
+      "model": "entropy:block/gravitator_0",
+      "x": 90
+    },
+    "elysium_power=0,facing=east": {
+      "model": "entropy:block/gravitator_0",
+      "y": 90
+    },
+    "elysium_power=0,facing=north": {
+      "model": "entropy:block/gravitator_0"
+    },
+    "elysium_power=0,facing=south": {
+      "model": "entropy:block/gravitator_0",
+      "y": 180
+    },
+    "elysium_power=0,facing=up": {
+      "model": "entropy:block/gravitator_0",
+      "x": 270
+    },
+    "elysium_power=0,facing=west": {
+      "model": "entropy:block/gravitator_0",
+      "y": 270
+    },
+    "elysium_power=1,facing=down": {
+      "model": "entropy:block/gravitator_1",
+      "x": 90
+    },
+    "elysium_power=1,facing=east": {
+      "model": "entropy:block/gravitator_1",
+      "y": 90
+    },
+    "elysium_power=1,facing=north": {
+      "model": "entropy:block/gravitator_1"
+    },
+    "elysium_power=1,facing=south": {
+      "model": "entropy:block/gravitator_1",
+      "y": 180
+    },
+    "elysium_power=1,facing=up": {
+      "model": "entropy:block/gravitator_1",
+      "x": 270
+    },
+    "elysium_power=1,facing=west": {
+      "model": "entropy:block/gravitator_1",
+      "y": 270
+    },
+    "elysium_power=2,facing=down": {
+      "model": "entropy:block/gravitator_2",
+      "x": 90
+    },
+    "elysium_power=2,facing=east": {
+      "model": "entropy:block/gravitator_2",
+      "y": 90
+    },
+    "elysium_power=2,facing=north": {
+      "model": "entropy:block/gravitator_2"
+    },
+    "elysium_power=2,facing=south": {
+      "model": "entropy:block/gravitator_2",
+      "y": 180
+    },
+    "elysium_power=2,facing=up": {
+      "model": "entropy:block/gravitator_2",
+      "x": 270
+    },
+    "elysium_power=2,facing=west": {
+      "model": "entropy:block/gravitator_2",
+      "y": 270
+    },
+    "elysium_power=3,facing=down": {
+      "model": "entropy:block/gravitator_3",
+      "x": 90
+    },
+    "elysium_power=3,facing=east": {
+      "model": "entropy:block/gravitator_3",
+      "y": 90
+    },
+    "elysium_power=3,facing=north": {
+      "model": "entropy:block/gravitator_3"
+    },
+    "elysium_power=3,facing=south": {
+      "model": "entropy:block/gravitator_3",
+      "y": 180
+    },
+    "elysium_power=3,facing=up": {
+      "model": "entropy:block/gravitator_3",
+      "x": 270
+    },
+    "elysium_power=3,facing=west": {
+      "model": "entropy:block/gravitator_3",
+      "y": 270
+    },
+    "elysium_power=4,facing=down": {
+      "model": "entropy:block/gravitator_3",
+      "x": 90
+    },
+    "elysium_power=4,facing=east": {
+      "model": "entropy:block/gravitator_3",
+      "y": 90
+    },
+    "elysium_power=4,facing=north": {
+      "model": "entropy:block/gravitator_3"
+    },
+    "elysium_power=4,facing=south": {
+      "model": "entropy:block/gravitator_3",
+      "y": 180
+    },
+    "elysium_power=4,facing=up": {
+      "model": "entropy:block/gravitator_3",
+      "x": 270
+    },
+    "elysium_power=4,facing=west": {
+      "model": "entropy:block/gravitator_3",
+      "y": 270
+    }
+  }
+}

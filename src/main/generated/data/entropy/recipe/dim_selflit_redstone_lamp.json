@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "entropy:selflit_redstone_lamp",
+    "minecraft:tinted_glass"
+  ],
+  "result": {
+    "id": "entropy:dim_selflit_redstone_lamp"
+  }
+}

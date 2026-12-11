@@ -5,6 +5,7 @@
 	"refmap": "entropy.refmap.json",
 	"mixins": [
 		"ContractSignMixin",
+		"ElysiumLivingEntityMixin",
 		"PlayerAttackMixin",
 		"NearestAttackableTargetGoalMixin",
 		"HurtByTargetGoalMixin",

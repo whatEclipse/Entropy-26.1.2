@@ -3,9 +3,12 @@ package net.entropy.registry;
 import com.mojang.serialization.Codec;
 import net.entropy.Entropy;
 import net.entropy.attachment.FireType;
+import net.entropy.attachment.HeatState;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 
@@ -33,6 +36,12 @@ public final class EntropyAttachments {
             id("hidden_sign_text"), b -> b.persistent(net.entropy.util.HiddenSignText.Data.CODEC)
                     .initializer(() -> net.entropy.util.HiddenSignText.Data.EMPTY)
                     .syncWith(net.entropy.util.HiddenSignText.Data.STREAM_CODEC, net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate.all()));
+
+    public static final AttachmentType<Integer> ARMOUR_CHARGE = AttachmentRegistry.create(
+            id("elysium_charge"), b -> b.initializer(() -> 0).syncWith(ByteBufCodecs.VAR_INT, AttachmentSyncPredicate.all()));
+    public static final AttachmentType<HeatState> HEAT = AttachmentRegistry.create(
+            id("cheirosiphon_heat"), b -> b.initializer(() -> HeatState.IDLE).syncWith(HeatState.STREAM_CODEC, AttachmentSyncPredicate.targetOnly()));
+
 
     private static Identifier id(String path) { return Identifier.fromNamespaceAndPath(Entropy.MOD_ID, path); }
 

@@ -372,6 +372,27 @@ public class EntropyRecipeProvider extends FabricRecipeProvider {
                 addStonecutting("verdigris_hull_from_oxidized_copper_stonecutting", "minecraft:oxidized_copper", "entropy:verdigris_hull", 4);
                 addStonecutting("verdigris_hull_from_oxidized_cut_copper_stonecutting", "minecraft:oxidized_cut_copper", "entropy:verdigris_hull", 1);
                 addShaped("warped_branch", RecipeCategory.MISC, "entropy:warped_branch", 6, new String[]{"#", "#", "#"}, '#', "minecraft:warped_stem");
+                addShapeless("selflit_redstone_lamp", RecipeCategory.REDSTONE, "entropy:selflit_redstone_lamp", 1, "minecraft:redstone_lamp", "minecraft:redstone_torch");
+                addShapeless("dim_selflit_redstone_lamp", RecipeCategory.REDSTONE, "entropy:dim_selflit_redstone_lamp", 1, "entropy:selflit_redstone_lamp", "minecraft:tinted_glass");
+                addShapeless("brilliant_selflit_redstone_lamp", RecipeCategory.REDSTONE, "entropy:brilliant_selflit_redstone_lamp", 1, "entropy:selflit_redstone_lamp", "minecraft:glowstone_dust");
+
+                addShapeless("elysium_ingot", RecipeCategory.MISC, "entropy:elysium_ingot", 1, "minecraft:netherite_scrap", "minecraft:copper_ingot");
+                addShapeless("elysium_ingots_from_block", RecipeCategory.MISC, "entropy:elysium_ingot", 9, "entropy:elysium_block");
+                addShaped("elysium_block", RecipeCategory.MISC, "entropy:elysium_block", 1, new String[]{"###", "###", "###"}, '#', "entropy:elysium_ingot");
+
+                addShaped("electrode", RecipeCategory.REDSTONE, "entropy:electrode", 1, new String[]{"CCC", "CQC", "EEE"},
+                        'C', "minecraft:copper_ingot", 'Q', "minecraft:quartz", 'E', "entropy:elysium_ingot");
+                addShaped("gravitator", RecipeCategory.REDSTONE, "entropy:gravitator", 1, new String[]{"CED"},
+                        'C', "minecraft:copper_block", 'E', "entropy:elysium_ingot", 'D', "minecraft:daylight_detector");
+                addShaped("repulsor", RecipeCategory.REDSTONE, "entropy:repulsor", 1, new String[]{" C ", " E ", " D "},
+                        'C', "minecraft:copper_block", 'E', "entropy:elysium_ingot", 'D', "minecraft:daylight_detector");
+                addShaped("cheirosiphon", RecipeCategory.TOOLS, "entropy:cheirosiphon", 1, new String[]{"B E", " R ", "H L"},
+                        'B', "minecraft:bucket", 'E', "entropy:elysium_ingot", 'H', "minecraft:hopper", 'L', "minecraft:lever", 'R', "entropy:repulsor");
+
+                addSmithing("elysium_helmet", "entropy:elysium_upgrade_smithing_template", "minecraft:diamond_helmet", "entropy:elysium_ingot", "entropy:elysium_helmet");
+                addSmithing("elysium_chestplate", "entropy:elysium_upgrade_smithing_template", "minecraft:diamond_chestplate", "entropy:elysium_ingot", "entropy:elysium_chestplate");
+                addSmithing("elysium_leggings", "entropy:elysium_upgrade_smithing_template", "minecraft:diamond_leggings", "entropy:elysium_ingot", "entropy:elysium_leggings");
+                addSmithing("elysium_boots", "entropy:elysium_upgrade_smithing_template", "minecraft:diamond_boots", "entropy:elysium_ingot", "entropy:elysium_boots");
             }
 
             private void lens(Item result, Ingredient focus, String criterion, net.minecraft.world.level.ItemLike trigger) {
@@ -380,7 +401,6 @@ public class EntropyRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(criterion, has(trigger)).save(output);
             }
 
-            /** Dye + any other item of the family -> that colour. */
             private void dyeRecipes(Map<DyeColor, Item> family, Item base, String group) {
                 for (Map.Entry<DyeColor, Item> entry : family.entrySet()) {
                     List<Item> others = new ArrayList<>();

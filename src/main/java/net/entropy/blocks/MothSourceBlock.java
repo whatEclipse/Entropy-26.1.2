@@ -1,7 +1,7 @@
 package net.entropy.blocks;
 
 import com.mojang.serialization.MapCodec;
-import net.entropy.particles.EntropyParticles;
+import net.entropy.registry.EntropyParticles;
 import net.entropy.registry.EntropyItems;
 import net.entropy.sounds.EntropySounds;
 import net.minecraft.core.BlockPos;

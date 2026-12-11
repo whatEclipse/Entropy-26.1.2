@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "minecraft:redstone_lamp",
+    "minecraft:redstone_torch"
+  ],
+  "result": {
+    "id": "entropy:selflit_redstone_lamp"
+  }
+}

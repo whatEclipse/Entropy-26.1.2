@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "entropy:elysium"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "entropy:elysium"
+      }
+    ]
+  }
+}

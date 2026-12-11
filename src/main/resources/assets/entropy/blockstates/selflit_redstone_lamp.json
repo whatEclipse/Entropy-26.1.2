@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "entropy:block/selflit_redstone_lamp"
+    }
+  }
+}

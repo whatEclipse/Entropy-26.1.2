@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:netherite_scrap",
+    "minecraft:copper_ingot"
+  ],
+  "result": {
+    "id": "entropy:elysium_ingot"
+  }
+}

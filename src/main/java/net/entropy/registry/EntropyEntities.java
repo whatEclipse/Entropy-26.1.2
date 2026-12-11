@@ -1,6 +1,7 @@
 package net.entropy.registry;
 
 import net.entropy.Entropy;
+import net.entropy.entity.projectile.CheirosiphonFlameEntity;
 import net.entropy.entity.projectile.ThrownAtlanTridentEntity;
 import net.entropy.entity.projectile.BloodScytheEntity;
 import net.minecraft.core.Registry;
@@ -56,6 +57,15 @@ public class EntropyEntities {
                     .fireImmune()
                     .clientTrackingRange(10)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Entropy.MOD_ID, "blot_head"))));
+
+    public static final EntityType<CheirosiphonFlameEntity> CHEIROSIPHON_FLAME = create("cheirosiphon_flame",
+            EntityType.Builder.<CheirosiphonFlameEntity>of(CheirosiphonFlameEntity::new, MobCategory.MISC)
+                    .sized(0.25F, 0.25F)
+                    .fireImmune()
+                    .noSave()
+                    .clientTrackingRange(8)
+                    .updateInterval(2)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Entropy.MOD_ID,"cheirosiphon_flame"))));
 
     private static <T extends EntityType<? extends Entity>> T create(String name, T entity) {
         ENTITIES.put(entity, Identifier.fromNamespaceAndPath(Entropy.MOD_ID, name));

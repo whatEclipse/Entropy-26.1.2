@@ -1,0 +1,7 @@
+{
+  "parent": "entropy:block/template_elysium_machine",
+  "textures": {
+    "front": "entropy:block/gravitator_front_2",
+    "side": "entropy:block/elysium_machine_side_2"
+  }
+}

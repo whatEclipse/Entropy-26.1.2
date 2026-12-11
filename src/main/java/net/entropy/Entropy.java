@@ -1,9 +1,11 @@
 package net.entropy;
 
+import net.entropy.armor.ElysiumArmour;
 import net.entropy.creativetab.EntropyCreativeTab;
 import net.entropy.datacomponents.ContractSigners;
 import net.entropy.events.ContractKillHandler;
-import net.entropy.particles.EntropyParticles;
+import net.entropy.items.weapons.CheirosiphonItem;
+import net.entropy.registry.EntropyParticles;
 import net.entropy.registry.*;
 import net.entropy.loottable.EntropyLootTableModifier;
 import net.entropy.network.WitnessSignPayload;
@@ -58,6 +60,10 @@ public class Entropy implements ModInitializer {
 		ContractKillHandler.register();
 		EntropyWorldgen.register();
 		SpectreclesNetworking.register();
+		EntropyBlockExtras.registerLamps(EntropyBlocks.SELFLIT_REDSTONE_LAMP, EntropyBlocks.DIM_SELFLIT_REDSTONE_LAMP, EntropyBlocks.BRILLIANT_SELFLIT_REDSTONE_LAMP);
+		ElysiumArmour.init();
+		CheirosiphonItem.init();
+
 
 		LootTableEvents.MODIFY.register(EntropyLootTableModifier::modifyLootTables);
 

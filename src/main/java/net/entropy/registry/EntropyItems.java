@@ -3,6 +3,7 @@ package net.entropy.registry;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import net.entropy.Entropy;
+import net.entropy.armor.EntropyArmorMaterials;
 import net.entropy.datagen.EntropyJukeboxSongs;
 import net.entropy.foods.EntropyFoods;
 import net.entropy.items.contracts.ClosedContractItem;
@@ -10,6 +11,7 @@ import net.entropy.items.contracts.OpenContractItem;
 import net.entropy.items.weapons.AtlanTridentItem;
 import net.entropy.items.weapons.ScytheItem;
 import net.entropy.items.weapons.SharkToothCleaverItem;
+import net.entropy.items.weapons.CheirosiphonItem;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -20,6 +22,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.component.WritableBookContent;
+import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.block.Block;
 import java.util.EnumMap;
 import java.util.Map;
@@ -73,6 +76,24 @@ public class EntropyItems {
     //       -> new Item(properties.jukeboxPlayable(EntropyJukeboxSongs.I_WILL_NEVER_BE_ON_YOUR_SIDE_AGAIN_KEY).stacksTo(1).rarity(Rarity.EPIC)));
     public static final Item MUSIC_DISC_PERFECT_FUNERAL = registerItem("music_disc_perfect_funeral", properties
          -> new Item(properties.jukeboxPlayable(EntropyJukeboxSongs.PERFECT_FUNERAL_KEY).stacksTo(1).rarity(Rarity.EPIC)));
+
+    public static final Item ELYSIUM_INGOT = registerItem("elysium_ingot", Item::new);
+    public static final Item ELYSIUM_UPGRADE_SMITHING_TEMPLATE = registerItem("elysium_upgrade_smithing_template", Item::new);
+
+    public static final Item ELYSIUM_BLOCK_ITEM = registerBlockItem("elysium_block", EntropyBlocks.ELYSIUM_BLOCK);
+    public static final Item DIM_SELFLIT_REDSTONE_LAMP_ITEM = registerBlockItem("dim_selflit_redstone_lamp", EntropyBlocks.DIM_SELFLIT_REDSTONE_LAMP);
+    public static final Item SELFLIT_REDSTONE_LAMP_ITEM = registerBlockItem("selflit_redstone_lamp", EntropyBlocks.SELFLIT_REDSTONE_LAMP);
+    public static final Item BRILLIANT_SELFLIT_REDSTONE_LAMP_ITEM = registerBlockItem("brilliant_selflit_redstone_lamp", EntropyBlocks.BRILLIANT_SELFLIT_REDSTONE_LAMP);
+    public static final Item GRAVITATOR_ITEM = registerBlockItem("gravitator", EntropyBlocks.GRAVITATOR);
+    public static final Item REPULSOR_ITEM = registerBlockItem("repulsor", EntropyBlocks.REPULSOR);
+    public static final Item ELECTRODE_ITEM = registerBlockItem("electrode", EntropyBlocks.ELECTRODE);
+
+    public static final Item CHEIROSIPHON = registerItem("cheirosiphon", properties -> new CheirosiphonItem(properties.stacksTo(1)));
+
+    public static final Item ELYSIUM_HELMET = registerItem("elysium_helmet", p -> new Item(p.humanoidArmor(EntropyArmorMaterials.ELYSIUM_MATERIAL, ArmorType.HELMET)));
+    public static final Item ELYSIUM_CHESTPLATE = registerItem("elysium_chestplate", p -> new Item(p.humanoidArmor(EntropyArmorMaterials.ELYSIUM_MATERIAL, ArmorType.CHESTPLATE)));
+    public static final Item ELYSIUM_LEGGINGS = registerItem("elysium_leggings", p -> new Item(p.humanoidArmor(EntropyArmorMaterials.ELYSIUM_MATERIAL, ArmorType.LEGGINGS)));
+    public static final Item ELYSIUM_BOOTS = registerItem("elysium_boots", p -> new Item(p.humanoidArmor(EntropyArmorMaterials.ELYSIUM_MATERIAL, ArmorType.BOOTS)));
 
     public static final Item AMETHYST_BRICKS = registerBlockItem("amethyst_bricks", EntropyBlocks.AMETHYST_BRICKS);
     public static final Item AMETHYST_BRICK_STAIRS = registerBlockItem("amethyst_brick_stairs", EntropyBlocks.AMETHYST_BRICK_STAIRS);

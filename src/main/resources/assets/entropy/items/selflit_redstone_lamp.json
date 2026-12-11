@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "entropy:item/selflit_redstone_lamp"
+  }
+}

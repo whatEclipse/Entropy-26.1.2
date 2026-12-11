@@ -58,6 +58,12 @@ public class EntropyItemTagProvider extends FabricTagsProvider.ItemTagsProvider 
                 .add(element("entropy:stripped_warped_branch"))
                 .addTag(Identifier.parse("entropy:branches_that_burn"));
 
+        getOrCreateRawBuilder(tag("entropy:elysium_armor"))
+                .add(element("entropy:elysium_helmet"))
+                .add(element("entropy:elysium_chestplate"))
+                .add(element("entropy:elysium_leggings"))
+                .add(element("entropy:elysium_boots"));
+
         getOrCreateRawBuilder(tag("entropy:branches_that_burn"))
                 .add(element("entropy:oak_branch"))
                 .add(element("entropy:birch_branch"))
@@ -130,6 +136,8 @@ public class EntropyItemTagProvider extends FabricTagsProvider.ItemTagsProvider 
                 .add(element("entropy:polished_andesite_wall"))
                 .add(element("entropy:polished_diorite_wall"))
                 .add(element("entropy:polished_granite_wall"));
+
+        getOrCreateRawBuilder(tag("entropy:repairs_elysium_armor")).add(element("entropy:elysium_ingot"));
     }
 
     @Override

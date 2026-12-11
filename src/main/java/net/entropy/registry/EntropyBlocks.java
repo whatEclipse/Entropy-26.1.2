@@ -15,6 +15,8 @@ import net.entropy.blocks.LayerBlock;
 import net.entropy.blocks.SoulBrazierBlock;
 import net.entropy.blocks.SteelBarBlock;
 import net.entropy.blocks.StickshiftBlock;
+import net.entropy.blocks.machine.ElectrodeBlock;
+import net.entropy.blocks.machine.GravitatorBlock;
 import net.entropy.blocks.mug.MugBlock;
 import net.entropy.blocks.mug.HoneyMugBlock;
 import net.entropy.blocks.mug.LavaMugBlock;
@@ -193,6 +195,21 @@ public class EntropyBlocks {
                     .sound(SoundType.WOOL)
                     .noOcclusion()
                     .pushReaction(PushReaction.DESTROY));
+
+    public static final Block ELYSIUM_BLOCK = registerBlock("elysium_block", Block::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).requiresCorrectToolForDrops()
+                    .strength(28.0F, 1200.0F).sound(EntropySounds.ELYSIUM));
+
+    public static final Block DIM_SELFLIT_REDSTONE_LAMP = registerBlock("dim_selflit_redstone_lamp", Block::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.REDSTONE_LAMP).lightLevel(s -> 5));
+    public static final Block SELFLIT_REDSTONE_LAMP = registerBlock("selflit_redstone_lamp", Block::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.REDSTONE_LAMP).lightLevel(s -> 13));
+    public static final Block BRILLIANT_SELFLIT_REDSTONE_LAMP = registerBlock("brilliant_selflit_redstone_lamp", Block::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.REDSTONE_LAMP).lightLevel(s -> 15));
+
+    public static final Block GRAVITATOR = registerBlock("gravitator", p -> new GravitatorBlock(p, false), machineProperties());
+    public static final Block REPULSOR = registerBlock("repulsor", p -> new GravitatorBlock(p, true), machineProperties());
+    public static final Block ELECTRODE = registerBlock("electrode", ElectrodeBlock::new, machineProperties());
 
     public static final Block MOSS_LAYER = registerBlock("moss_layer",
             LayerBlock::new,
@@ -502,13 +519,11 @@ public class EntropyBlocks {
             EquivalenceDetectorBlock::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.STONE));
 
-    // ---------- candles ----------
     public static final Block WARDING_CANDLE = candle("warding_candle", Blocks.CANDLE);
     public static final Block CURSED_CANDLE = candle("cursed_candle", WARDING_CANDLE);
     public static final Map<DyeColor, Block> COLORED_WARDING_CANDLES = new EnumMap<>(DyeColor.class);
     public static final Map<DyeColor, Block> COLORED_CURSED_CANDLES = new EnumMap<>(DyeColor.class);
 
-    // ---------- cushions ----------
     public static final Map<DyeColor, Block> CUSHIONS = new EnumMap<>(DyeColor.class);
 
     static {
@@ -633,8 +648,11 @@ public class EntropyBlocks {
                 Identifier.fromNamespaceAndPath(Entropy.MOD_ID, name));
         return Registry.register(BuiltInRegistries.BLOCK, key, factory.apply(properties.setId(key)));
     }
+    private static BlockBehaviour.Properties machineProperties() {
+        return BlockBehaviour.Properties.ofFullCopy(ELYSIUM_BLOCK).sound(EntropySounds.ELYSIUM);
+    }
+
     private static void registerBlockEvents() {
-        // flint and steel / fire charge light our candles
         UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
             var stack = player.getItemInHand(hand);
             boolean flint = stack.is(Items.FLINT_AND_STEEL);

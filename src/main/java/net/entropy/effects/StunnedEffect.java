@@ -1,6 +1,6 @@
 package net.entropy.effects;
 
-import net.entropy.particles.EntropyParticles;
+import net.entropy.registry.EntropyParticles;
 import net.entropy.registry.EntropyEffects;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;

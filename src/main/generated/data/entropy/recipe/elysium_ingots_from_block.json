@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "entropy:elysium_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "entropy:elysium_ingot"
+  }
+}

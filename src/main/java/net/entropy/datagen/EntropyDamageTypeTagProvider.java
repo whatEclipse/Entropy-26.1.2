@@ -17,8 +17,28 @@ public class EntropyDamageTypeTagProvider extends FabricTagsProvider<DamageType>
 
     @Override
     protected void addTags(HolderLookup.Provider registries) {
-        builder(DamageTypeTags.IS_FIRE).add(EntropyDamageTypes.WARDING_FIRE).add(EntropyDamageTypes.CURSED_FIRE);
-        builder(DamageTypeTags.NO_KNOCKBACK).add(EntropyDamageTypes.WARDING_FIRE).add(EntropyDamageTypes.CURSED_FIRE);
-        builder(DamageTypeTags.BYPASSES_ARMOR).add(EntropyDamageTypes.WARDING_FIRE).add(EntropyDamageTypes.CURSED_FIRE);
+        builder(DamageTypeTags.IS_FIRE)
+                .add(EntropyDamageTypes.WARDING_FIRE)
+                .add(EntropyDamageTypes.CURSED_FIRE)
+                .add(EntropyDamageTypes.CHEIROSIPHON)
+                .add(EntropyDamageTypes.CHEIROSIPHON_OVERHEAT)
+                .add(EntropyDamageTypes.CHEIROSIPHON_OVERHEAT_MAIN_HAND);
+
+        builder(DamageTypeTags.IS_PROJECTILE)
+                .add(EntropyDamageTypes.CHEIROSIPHON);
+
+        builder(DamageTypeTags.NO_KNOCKBACK)
+                .add(EntropyDamageTypes.WARDING_FIRE)
+                .add(EntropyDamageTypes.CURSED_FIRE);
+
+        builder(DamageTypeTags.BYPASSES_ARMOR)
+                .add(EntropyDamageTypes.WARDING_FIRE)
+                .add(EntropyDamageTypes.CURSED_FIRE)
+                .add(EntropyDamageTypes.CHEIROSIPHON_BLAST)
+                .add(EntropyDamageTypes.CHEIROSIPHON_OVERHEAT_MAIN_HAND)
+                .add(EntropyDamageTypes.VULNERABILITY_WASH_AWAY)
+                .add(EntropyDamageTypes.ELYSIUM_ARMOUR_ZAP_PIERCING);
+
+
     }
 }

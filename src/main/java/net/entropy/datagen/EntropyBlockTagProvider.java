@@ -89,6 +89,10 @@ public class EntropyBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
                 .add(element("entropy:powder_snow_mug"))
                 .add(element("entropy:honey_mug"));
 
+        getOrCreateRawBuilder(tag("entropy:lightning_rods"))
+                .add(element("minecraft:lightning_rod"))
+                .add(element("minecraft:waxed_lightning_rod"));
+
         getOrCreateRawBuilder(tag("minecraft:climbable"))
                 .add(element("entropy:iron_scaffolding"));
 

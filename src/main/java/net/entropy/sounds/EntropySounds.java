@@ -5,11 +5,15 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
+
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.phys.Vec3;
 
 public class EntropySounds {
 
@@ -58,6 +62,22 @@ public class EntropySounds {
     public static final SoundEvent COFFER_OPEN = createBlockSound("block.coffer.open", "entropy.subtitles.block.coffer.open", "block/coffer/open");
     public static final SoundEvent COFFER_CLOSE = createBlockSound("block.coffer.close", "entropy.subtitles.block.coffer.close", "block/coffer/close");
 
+    public static final SoundEvent ELECTRODE_ZAP = createBlockSound("block.electrode.zap", "entropy.subtitles.block.electrode.zap",
+            "block/electrode/zap_1", "block/electrode/zap_2", "block/electrode/zap_3", "block/electrode/zap_4");
+    private static final String[] ELYSIUM_PLACE_FILES = {"block/elysium/place_1", "block/elysium/place_2", "block/elysium/place_3", "block/elysium/place_4"};
+    private static final String[] ELYSIUM_STEP_FILES = {"block/elysium/step_1", "block/elysium/step_2", "block/elysium/step_3",
+            "block/elysium/step_4", "block/elysium/step_5", "block/elysium/step_6"};
+    public static final SoundType ELYSIUM = new SoundType(1.0F, 1.0F,
+            createBlockSound("block.elysium.break", "subtitles.block.generic.break", ELYSIUM_PLACE_FILES),
+            createBlockSound("block.elysium.step", "subtitles.block.generic.footsteps", ELYSIUM_STEP_FILES),
+            createBlockSound("block.elysium.place", "subtitles.block.generic.place", ELYSIUM_PLACE_FILES),
+            createBlockSound("block.elysium.hit", "subtitles.block.generic.hit", ELYSIUM_STEP_FILES),
+            createBlockSound("block.elysium.fall", "entropy.subtitles.block.elysium.fall", ELYSIUM_STEP_FILES));
+    public static final SoundEvent CHEIROSIPHON_LOOP = createBlockSound("item.cheirosiphon.loop", "entropy.subtitles.item.cheirosiphon.loop",
+            "item/cheirosiphon/loop");
+    public static final SoundEvent CHEIROSIPHON_BLAST = createBlockSound("item.cheirosiphon.blast", "entropy.subtitles.item.cheirosiphon.blast",
+            "item/cheirosiphon/blast_1", "item/cheirosiphon/blast_2", "item/cheirosiphon/blast_3", "item/cheirosiphon/blast_4");
+
     public static final Holder.Reference<SoundEvent> DELIRIO = registerJukeBoxSong("delirio");
     public static final Holder.Reference<SoundEvent> I_WILL_NEVER_BE_ON_YOUR_SIDE_AGAIN = registerJukeBoxSong("i_will_never_be_on_your_side_again");
     public static final Holder.Reference<SoundEvent> PERFECT_FUNERAL = registerJukeBoxSong("perfect_funeral");
@@ -67,6 +87,9 @@ public class EntropySounds {
         return Registry.registerForHolder(BuiltInRegistries.SOUND_EVENT, identifier, SoundEvent.createVariableRangeEvent(identifier));
     }
 
+    public static void zapSound(ServerLevel level, Vec3 at, float pitch) {
+        level.playSound(null, at.x, at.y, at.z, EntropySounds.ELECTRODE_ZAP, SoundSource.BLOCKS, 1.0F, pitch);
+    }
 
     private static SoundType blockSoundType(String name, int breakCount, boolean breakOnly) {
         String[] breakFiles = blockFiles(name, "break", breakCount);

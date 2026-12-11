@@ -134,6 +134,66 @@
     ],
     "subtitle": "subtitles.block.generic.footsteps"
   },
+  "block.electrode.zap": {
+    "sounds": [
+      "entropy:block/electrode/zap_1",
+      "entropy:block/electrode/zap_2",
+      "entropy:block/electrode/zap_3",
+      "entropy:block/electrode/zap_4"
+    ],
+    "subtitle": "entropy.subtitles.block.electrode.zap"
+  },
+  "block.elysium.break": {
+    "sounds": [
+      "entropy:block/elysium/place_1",
+      "entropy:block/elysium/place_2",
+      "entropy:block/elysium/place_3",
+      "entropy:block/elysium/place_4"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.elysium.fall": {
+    "sounds": [
+      "entropy:block/elysium/step_1",
+      "entropy:block/elysium/step_2",
+      "entropy:block/elysium/step_3",
+      "entropy:block/elysium/step_4",
+      "entropy:block/elysium/step_5",
+      "entropy:block/elysium/step_6"
+    ],
+    "subtitle": "entropy.subtitles.block.elysium.fall"
+  },
+  "block.elysium.hit": {
+    "sounds": [
+      "entropy:block/elysium/step_1",
+      "entropy:block/elysium/step_2",
+      "entropy:block/elysium/step_3",
+      "entropy:block/elysium/step_4",
+      "entropy:block/elysium/step_5",
+      "entropy:block/elysium/step_6"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.elysium.place": {
+    "sounds": [
+      "entropy:block/elysium/place_1",
+      "entropy:block/elysium/place_2",
+      "entropy:block/elysium/place_3",
+      "entropy:block/elysium/place_4"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.elysium.step": {
+    "sounds": [
+      "entropy:block/elysium/step_1",
+      "entropy:block/elysium/step_2",
+      "entropy:block/elysium/step_3",
+      "entropy:block/elysium/step_4",
+      "entropy:block/elysium/step_5",
+      "entropy:block/elysium/step_6"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
   "block.lumen.break": {
     "sounds": [
       "entropy:block/lumen/break1",
@@ -326,6 +386,21 @@
       }
     ],
     "subtitle": "entropy.subtitle.i_will_never_be_on_your_side_again_playing"
+  },
+  "item.cheirosiphon.blast": {
+    "sounds": [
+      "entropy:item/cheirosiphon/blast_1",
+      "entropy:item/cheirosiphon/blast_2",
+      "entropy:item/cheirosiphon/blast_3",
+      "entropy:item/cheirosiphon/blast_4"
+    ],
+    "subtitle": "entropy.subtitles.item.cheirosiphon.blast"
+  },
+  "item.cheirosiphon.loop": {
+    "sounds": [
+      "entropy:item/cheirosiphon/loop"
+    ],
+    "subtitle": "entropy.subtitles.item.cheirosiphon.loop"
   },
   "item.moth_bottle.empty": {
     "sounds": [

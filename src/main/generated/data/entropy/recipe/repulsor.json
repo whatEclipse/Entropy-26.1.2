@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": "minecraft:copper_block",
+    "D": "minecraft:daylight_detector",
+    "E": "entropy:elysium_ingot"
+  },
+  "pattern": [
+    " C ",
+    " E ",
+    " D "
+  ],
+  "result": {
+    "id": "entropy:repulsor"
+  }
+}

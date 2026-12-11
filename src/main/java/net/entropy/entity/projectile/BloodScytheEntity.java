@@ -2,7 +2,7 @@ package net.entropy.entity.projectile;
 
 import com.google.common.collect.Sets;
 import net.entropy.registry.EntropyEntities;
-import net.entropy.particles.EntropyParticles;
+import net.entropy.registry.EntropyParticles;
 import net.entropy.sounds.EntropySounds;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;

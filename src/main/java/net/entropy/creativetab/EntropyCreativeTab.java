@@ -123,6 +123,21 @@ public class EntropyCreativeTab {
                 output.accept(EntropyItems.SCYTHE);
                 output.accept(EntropyItems.ATLAN_TRIDENT);
 
+                output.accept(EntropyItems.ELYSIUM_INGOT);
+                output.accept(EntropyItems.ELYSIUM_BLOCK_ITEM);
+                output.accept(EntropyItems.ELYSIUM_UPGRADE_SMITHING_TEMPLATE);
+                output.accept(EntropyItems.ELYSIUM_HELMET);
+                output.accept(EntropyItems.ELYSIUM_CHESTPLATE);
+                output.accept(EntropyItems.ELYSIUM_LEGGINGS);
+                output.accept(EntropyItems.ELYSIUM_BOOTS);
+                output.accept(EntropyItems.GRAVITATOR_ITEM);
+                output.accept(EntropyItems.REPULSOR_ITEM);
+                output.accept(EntropyItems.ELECTRODE_ITEM);
+                output.accept(EntropyItems.DIM_SELFLIT_REDSTONE_LAMP_ITEM);
+                output.accept(EntropyItems.SELFLIT_REDSTONE_LAMP_ITEM);
+                output.accept(EntropyItems.BRILLIANT_SELFLIT_REDSTONE_LAMP_ITEM);
+                output.accept(EntropyItems.CHEIROSIPHON);
+
                 output.accept(EntropyItems.LARD);
                 output.accept(EntropyItems.ROTTEN_LARD);
                 output.accept(EntropyItems.LARD_BLOCK);

@@ -1,13 +1,20 @@
 package net.entropy.particles;
 
+import net.entropy.registry.EntropyParticles;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 import net.minecraft.client.particle.EndRodParticle;
+import net.minecraft.client.particle.FlameParticle;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.SingleQuadParticle;
 
 public class EntropyParticlesClient {
     public static void registerFactories() {
         ParticleProviderRegistry registry = ParticleProviderRegistry.getInstance();
+
+        registry.register(EntropyParticles.ELYSIUM_FLAME, FlameParticle.Provider::new);
+        registry.register(EntropyParticles.MAGNETIC_WAVE, MagneticParticle.WaveProvider::new);
+        registry.register(EntropyParticles.MAGNETIC_PULSE, MagneticParticle.PulseProvider::new);
+        registry.register(EntropyParticles.ARC, ArcParticle.Provider::new);
 
         registry.register(EntropyParticles.BLOOD_BUBBLE, BloodBubbleParticle.Factory::new);
         registry.register(EntropyParticles.BLOOD_BUBBLE_SPLATTER, BloodBubbleSplatterParticle.Factory::new);
@@ -29,6 +36,7 @@ public class EntropyParticlesClient {
                 }
                 return particle;
             };
+
         });
     }
 }

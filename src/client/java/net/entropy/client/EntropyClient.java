@@ -3,11 +3,15 @@ package net.entropy.client;
 import net.entropy.client.blot.BlotHeadEntityRenderer;
 import net.entropy.client.blot.BlotModel;
 import net.entropy.client.blot.BlotRenderer;
+import net.entropy.client.gui.CheirosiphonHud;
 import net.entropy.client.gui.ClosedContractScreen;
 import net.entropy.client.gui.ContractWitnessScreen;
 import net.entropy.client.gui.OpenContractScreen;
 import net.entropy.client.spectrecles.SpectreclesClient;
+import net.entropy.client.util.CheirosiphonClickHandler;
 import net.entropy.datacomponents.ContractSigners;
+import net.entropy.entity.CheirosiphonFlameRenderer;
+import net.entropy.entity.armor.ElysiumArmourRenderer;
 import net.entropy.registry.EntropyDataComponents;
 import net.entropy.entity.BloodScytheRenderer;
 import net.entropy.registry.EntropyEntities;
@@ -22,7 +26,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.WritableBookContent;
-import net.entropy.particles.EntropyParticles;
+import net.entropy.registry.EntropyParticles;
 import net.entropy.registry.EntropyBlockEntities;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 import net.minecraft.client.particle.FlameParticle;
@@ -35,6 +39,9 @@ import static net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.reg
 public class EntropyClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		ElysiumArmourRenderer.init();
+		CheirosiphonHud.init();
+		CheirosiphonClickHandler.init();
 		SpectreclesClient.init();
 		EntropyParticlesClient.registerFactories();
 		UseItemCallback.EVENT.register((player, world, hand) -> {
@@ -74,6 +81,7 @@ public class EntropyClient implements ClientModInitializer {
 		registerModelLayer(BlotRenderer.LAYER, BlotModel::createBodyLayer);
 		EntityRendererRegistry.register(EntropyEntities.BLOT, BlotRenderer::new);
 		EntityRendererRegistry.register(EntropyEntities.BLOT_HEAD, BlotHeadEntityRenderer::new);
+		EntityRendererRegistry.register(EntropyEntities.CHEIROSIPHON_FLAME, CheirosiphonFlameRenderer::new);
 
 	}
 }

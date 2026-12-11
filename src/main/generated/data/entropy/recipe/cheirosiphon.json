@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "minecraft:bucket",
+    "E": "entropy:elysium_ingot",
+    "H": "minecraft:hopper",
+    "L": "minecraft:lever",
+    "R": "entropy:repulsor"
+  },
+  "pattern": [
+    "B E",
+    " R ",
+    "H L"
+  ],
+  "result": {
+    "id": "entropy:cheirosiphon"
+  }
+}

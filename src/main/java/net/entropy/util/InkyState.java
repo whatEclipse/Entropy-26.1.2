@@ -1,8 +1,8 @@
 package net.entropy.util;
 
 import net.entropy.registry.EntropyAttachments;
+import net.entropy.registry.EntropyParticles;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
@@ -39,7 +39,7 @@ public final class InkyState {
         }
         player.setAttached(EntropyAttachments.INKY_TICKS, ticks - 1);
         if (player.level() instanceof ServerLevel level && ticks % 2 == 0) {
-            level.sendParticles(net.entropy.particles.EntropyParticles.FALLING_INK, player.getRandomX(0.5), player.getY() + player.getRandom().nextDouble() * player.getBbHeight() * 0.8, player.getRandomZ(0.5), 1, 0, 0, 0, 0);
+            level.sendParticles(EntropyParticles.FALLING_INK, player.getRandomX(0.5), player.getY() + player.getRandom().nextDouble() * player.getBbHeight() * 0.8, player.getRandomZ(0.5), 1, 0, 0, 0, 0);
         }
     }
 }

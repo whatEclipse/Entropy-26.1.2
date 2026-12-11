@@ -203,7 +203,14 @@ public class EntropyBlockLootProvider extends FabricBlockLootSubProvider {
                 "tuff_stairs",
                 "tuff_wall",
                 "verdigris_hull",
-                "warped_branch"};
+                "warped_branch",
+                "brilliant_selflit_redstone_lamp",
+                "dim_selflit_redstone_lamp",
+                "electrode",
+                "elysium_block",
+                "gravitator",
+                "repulsor",
+                "selflit_redstone_lamp"};
         for (String name : self) {
             safeDropSelf(block(name));
         }
