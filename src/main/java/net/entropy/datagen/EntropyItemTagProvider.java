@@ -48,7 +48,7 @@ public class EntropyItemTagProvider extends FabricTagsProvider.ItemTagsProvider 
                 .add(TagEntry.optionalTag(Identifier.parse("minecraft:axes")))
                 .add(element("entropy:scythe"));
 
-        getOrCreateRawBuilder(tag("farmersdelight:knife"))
+        getOrCreateRawBuilder(tag("farmersdelight:knives"))
                 .add(element("entropy:cursed_cleaver"));
 
         getOrCreateRawBuilder(tag("entropy:branches"))
@@ -92,7 +92,22 @@ public class EntropyItemTagProvider extends FabricTagsProvider.ItemTagsProvider 
         getOrCreateRawBuilder(tag("minecraft:enchantable/durability"))
                 .add(element("entropy:scythe"))
                 .add(element("entropy:atlan_trident"))
-                .add(element("entropy:shark_tooth_cleaver"));
+                .add(element("entropy:shark_tooth_cleaver"))
+                .add(element("entropy:elysium_helmet"))
+                .add(element("entropy:elysium_chestplate"))
+                .add(element("entropy:elysium_leggings"))
+                .add(element("entropy:elysium_boots"))
+                .add(element("entropy:cursed_cleaver"));
+
+        getOrCreateRawBuilder(tag("minecraft:enchantable/armor"))
+                .add(element("entropy:elysium_helmet"))
+                .add(element("entropy:elysium_chestplate"))
+                .add(element("entropy:elysium_leggings"))
+                .add(element("entropy:elysium_boots"));
+        getOrCreateRawBuilder(tag("minecraft:enchantable/head_armor")).add(element("entropy:elysium_helmet"));
+        getOrCreateRawBuilder(tag("minecraft:enchantable/chest_armor")).add(element("entropy:elysium_chestplate"));
+        getOrCreateRawBuilder(tag("minecraft:enchantable/leg_armor")).add(element("entropy:elysium_leggings"));
+        getOrCreateRawBuilder(tag("minecraft:enchantable/foot_armor")).add(element("entropy:elysium_boots"));
 
         getOrCreateRawBuilder(tag("minecraft:enchantable/swords"))
                 .add(element("entropy:shark_tooth_cleaver"));

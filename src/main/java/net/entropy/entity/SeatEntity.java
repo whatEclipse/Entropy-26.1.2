@@ -8,14 +8,12 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.Vec3;
 
 public class SeatEntity extends Entity {
     private BlockPos cushionPos;
@@ -44,6 +42,11 @@ public class SeatEntity extends Entity {
     @Override
     protected void addAdditionalSaveData(ValueOutput output) {
         if (cushionPos != null) output.store("cushion_pos", BlockPos.CODEC, cushionPos);
+    }
+
+    @Override
+    public Vec3 getPassengerRidingPosition(Entity passenger) {
+        return super.getPassengerRidingPosition(passenger).add(0.0, 0.3, 0.0);
     }
 
     @Override

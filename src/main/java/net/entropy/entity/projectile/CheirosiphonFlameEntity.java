@@ -1,6 +1,7 @@
 package net.entropy.entity.projectile;
 
 import net.entropy.registry.EntropyDamageTypes;
+import net.entropy.registry.EntropyParticles;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
@@ -78,7 +79,7 @@ public class CheirosiphonFlameEntity extends Projectile {
         } else {
             Vec3 speed = this.getDeltaMovement().scale(this.random.nextDouble()).add(
                     this.random.nextDouble() * 0.1, this.random.nextDouble() * 0.1, this.random.nextDouble() * 0.1);
-            this.level().addParticle(ParticleTypes.SOUL_FIRE_FLAME,
+            this.level().addParticle(EntropyParticles.ELYSIUM_FLAME,
                     this.getRandomX(1.0), this.getRandomY(), this.getRandomZ(1.0), speed.x, speed.y, speed.z);
             if (this.isInWaterOrBubble()) {
                 this.level().addParticle(ParticleTypes.BUBBLE,

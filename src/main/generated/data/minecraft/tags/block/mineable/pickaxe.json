@@ -39,6 +39,13 @@
     "entropy:smooth_basalt_slab",
     "entropy:iron_scaffolding",
     "entropy:aquarium_glass",
-    "entropy:equivalence_detector"
+    "entropy:equivalence_detector",
+    "entropy:elysium_block",
+    "entropy:gravitator",
+    "entropy:repulsor",
+    "entropy:electrode",
+    "entropy:dim_selflit_redstone_lamp",
+    "entropy:selflit_redstone_lamp",
+    "entropy:brilliant_selflit_redstone_lamp"
   ]
 }

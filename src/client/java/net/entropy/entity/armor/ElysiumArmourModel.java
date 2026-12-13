@@ -14,10 +14,14 @@ import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EquipmentSlot;
 
+import java.util.Map;
+import java.util.WeakHashMap;
+
 
 public class ElysiumArmourModel extends HumanoidModel<HumanoidRenderState> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(Identifier.fromNamespaceAndPath(Entropy.MOD_ID,"elysium_armour"), "main");
 
+    private final Map<HumanoidRenderState, HumanoidModel<HumanoidRenderState>> parents = new WeakHashMap<>();
     private final ModelPart helmet;
     private final ModelPart chestBody, leggingsBody;
     private final ModelPart rightPauldron, leftPauldron;
@@ -99,5 +103,30 @@ public class ElysiumArmourModel extends HumanoidModel<HumanoidRenderState> {
         this.leftLeggings.visible = legs;
         this.rightBoot.visible = feet;
         this.leftBoot.visible = feet;
+    }
+    public void setParent(HumanoidRenderState state, HumanoidModel<HumanoidRenderState> parent) {
+        this.parents.put(state, parent);
+    }
+
+    @Override
+    public void setupAnim(HumanoidRenderState state) {
+        super.setupAnim(state);
+        HumanoidModel<HumanoidRenderState> parent = this.parents.get(state);
+        if (parent == null) return;
+        copyPose(parent.head, this.head);
+        copyPose(parent.body, this.body);
+        copyPose(parent.rightArm, this.rightArm);
+        copyPose(parent.leftArm, this.leftArm);
+        copyPose(parent.rightLeg, this.rightLeg);
+        copyPose(parent.leftLeg, this.leftLeg);
+    }
+
+    private static void copyPose(ModelPart from, ModelPart to) {
+        to.x = from.x;
+        to.y = from.y;
+        to.z = from.z;
+        to.xRot = from.xRot;
+        to.yRot = from.yRot;
+        to.zRot = from.zRot;
     }
 }

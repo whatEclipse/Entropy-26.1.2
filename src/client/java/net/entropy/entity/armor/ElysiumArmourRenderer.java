@@ -45,6 +45,7 @@ public class ElysiumArmourRenderer implements ArmorRenderer {
 
         Identifier texture = slot == EquipmentSlot.LEGS ? LEGGINGS_TEXTURE : MAIN_TEXTURE;
 
+        model.setParent(state, contextModel);
         collector.submitModel(model, state, poseStack, RenderTypes.armorCutoutNoCull(texture), light,
                 OverlayTexture.NO_OVERLAY, state.outlineColor, null);
     }

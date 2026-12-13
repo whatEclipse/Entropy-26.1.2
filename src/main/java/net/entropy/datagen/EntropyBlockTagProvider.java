@@ -169,7 +169,14 @@ public class EntropyBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
                 .add(element("entropy:smooth_basalt_slab"))
                 .add(element("entropy:iron_scaffolding"))
                 .add(element("entropy:aquarium_glass"))
-                .add(element("entropy:equivalence_detector"));
+                .add(element("entropy:equivalence_detector"))
+                .add(element("entropy:elysium_block"))
+                .add(element("entropy:gravitator"))
+                .add(element("entropy:repulsor"))
+                .add(element("entropy:electrode"))
+                .add(element("entropy:dim_selflit_redstone_lamp"))
+                .add(element("entropy:selflit_redstone_lamp"))
+                .add(element("entropy:brilliant_selflit_redstone_lamp"));
 
         getOrCreateRawBuilder(tag("minecraft:needs_stone_tool"))
                 .add(element("entropy:cast_iron_sheet"))
