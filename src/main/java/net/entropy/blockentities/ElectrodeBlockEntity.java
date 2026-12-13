@@ -19,6 +19,7 @@ import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -139,12 +140,14 @@ public class ElectrodeBlockEntity extends RandomizableContainerBlockEntity imple
                 + EntropyBlockExtras.getItemForEntity(entity).map(EntropyBlockExtras::itemConductivity).orElse(0.0)
                 + EntropyBlockExtras.armourConductivity(entity);
     }
-
     @Override
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         if (ownerUUID != null) {
             output.store("owner", UUIDUtil.CODEC, ownerUUID);
+        }
+        if (!this.trySaveLootTable(output)) {
+            ContainerHelper.saveAllItems(output, this.stacks);
         }
     }
 
@@ -152,6 +155,10 @@ public class ElectrodeBlockEntity extends RandomizableContainerBlockEntity imple
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         ownerUUID = input.read("owner", UUIDUtil.CODEC).orElse(null);
+        this.stacks = NonNullList.withSize(NUM_SLOTS, ItemStack.EMPTY);
+        if (!this.tryLoadLootTable(input)) {
+            ContainerHelper.loadAllItems(input, this.stacks);
+        }
     }
 
     @Override

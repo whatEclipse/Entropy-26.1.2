@@ -5,6 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.entropy.network.UpdateSignHiddenTextPayload;
 import net.entropy.registry.EntropyAttachments;
 import net.entropy.registry.EntropyItems;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerBlockEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
@@ -14,16 +15,21 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 public final class HiddenSignText {
     public record Data(boolean has, boolean editing, List<String> lines) {
@@ -40,6 +46,9 @@ public final class HiddenSignText {
                 Data::new);
     }
 
+    private record Editing(ResourceKey<Level> dim, BlockPos pos, UUID editor) {}
+    private static final List<Editing> EDITING = new ArrayList<>();
+
     private static final class PendingOpen {
         final ServerPlayer player;
         final BlockPos pos;
@@ -48,28 +57,60 @@ public final class HiddenSignText {
     }
     private static final List<PendingOpen> PENDING_OPEN = new ArrayList<>();
 
-    public static void register() {
-        ServerTickEvents.END_SERVER_TICK.register(server -> PENDING_OPEN.removeIf(p -> {
-            if (--p.ticks > 0) return false;
-            if (p.player.isRemoved() || p.player.hasDisconnected()) return true;
-            var level = p.player.level();
-            if (level.hasChunkAt(p.pos) && level.getBlockEntity(p.pos) instanceof SignBlockEntity sign
-                    && sign.getAttachedOrElse(EntropyAttachments.HIDDEN_SIGN_TEXT, Data.EMPTY).editing()) {
-                p.player.openTextEdit(sign, true);
-            }
+    private static void stopEditing(SignBlockEntity sign) {
+        sign.setAttached(EntropyAttachments.HIDDEN_SIGN_TEXT, Data.EMPTY);
+        sign.setAllowedPlayerEditor(null);
+        sign.setChanged();
+    }
+
+    private static boolean finishedEditing(MinecraftServer server, Editing e) {
+        ServerLevel level = server.getLevel(e.dim());
+        if (level == null || !level.hasChunkAt(e.pos())) return true;   // the load hook below cleans up
+        if (!(level.getBlockEntity(e.pos()) instanceof SignBlockEntity sign)) return true;
+        if (!sign.getAttachedOrElse(EntropyAttachments.HIDDEN_SIGN_TEXT, Data.EMPTY).editing()) return true;
+        ServerPlayer editor = server.getPlayerList().getPlayer(e.editor());
+        if (editor == null || editor.level() != level || sign.playerIsTooFarAwayToEdit(e.editor())) {
+            stopEditing(sign);
             return true;
-        }));
+        }
+        return false;
+    }
+
+    public static void register() {
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            PENDING_OPEN.removeIf(p -> {
+                if (--p.ticks > 0) return false;
+                if (p.player.isRemoved() || p.player.hasDisconnected()) return true;
+                var level = p.player.level();
+                if (level.hasChunkAt(p.pos) && level.getBlockEntity(p.pos) instanceof SignBlockEntity sign
+                        && sign.getAttachedOrElse(EntropyAttachments.HIDDEN_SIGN_TEXT, Data.EMPTY).editing()) {
+                    p.player.openTextEdit(sign, true);
+                }
+                return true;
+            });
+            if (server.getTickCount() % 10 == 0) {
+                EDITING.removeIf(e -> finishedEditing(server, e));
+            }
+        });
+
+        ServerBlockEntityEvents.BLOCK_ENTITY_LOAD.register((be, level) -> {
+            if (be instanceof SignBlockEntity sign
+                    && sign.getAttachedOrElse(EntropyAttachments.HIDDEN_SIGN_TEXT, Data.EMPTY).editing()) {
+                stopEditing(sign);
+            }
+        });
 
         PayloadTypeRegistry.serverboundPlay().register(UpdateSignHiddenTextPayload.TYPE, UpdateSignHiddenTextPayload.STREAM_CODEC);
 
-        // Server receiver: store the 4 lines as literal text (Befoul UpdateSignHiddenTextC2SPacket handler).
         ServerPlayNetworking.registerGlobalReceiver(UpdateSignHiddenTextPayload.TYPE, (payload, context) -> context.server().execute(() -> {
             ServerPlayer player = context.player();
             var level = player.level();
             if (!level.hasChunkAt(payload.pos())) return;
             if (!(level.getBlockEntity(payload.pos()) instanceof SignBlockEntity sign)) return;
             Data current = sign.getAttachedOrElse(EntropyAttachments.HIDDEN_SIGN_TEXT, Data.EMPTY);
-            if (!current.editing() || sign.playerIsTooFarAwayToEdit(player.getUUID())) return;
+            if (!current.editing()
+                    || !player.getUUID().equals(sign.getPlayerWhoMayEdit())
+                    || sign.playerIsTooFarAwayToEdit(player.getUUID())) return;
             List<String> lines = payload.lines().stream().map(s -> s.length() > 90 ? s.substring(0, 90) : s).toList();
             sign.setAttached(EntropyAttachments.HIDDEN_SIGN_TEXT, new Data(true, false, lines));
             sign.setAllowedPlayerEditor(null);
@@ -92,6 +133,7 @@ public final class HiddenSignText {
             sign.setAttached(EntropyAttachments.HIDDEN_SIGN_TEXT, new Data(false, true, Data.EMPTY.lines()));
             sign.setAllowedPlayerEditor(player.getUUID());
             PENDING_OPEN.add(new PendingOpen(sp, hit.getBlockPos()));
+            EDITING.add(new Editing(level.dimension(), hit.getBlockPos().immutable(), player.getUUID()));
             return InteractionResult.SUCCESS;
         });
     }

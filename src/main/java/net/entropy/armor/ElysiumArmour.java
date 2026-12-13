@@ -96,7 +96,7 @@ public final class ElysiumArmour {
 
     public static void dischargeRandomly(LivingEntity wearer) {
         var random = wearer.getRandom();
-        Vec3 target = wearer.position().add(random.nextDouble() * 5.0, random.nextDouble() * 5.0, random.nextDouble() * 5.0);
+        Vec3 target = wearer.position().add((random.nextDouble() - 5.0)*10, (random.nextDouble() - 5.0)*10, (random.nextDouble() - 5.0)*10);
         AABB box = new AABB(target.subtract(0.5, 0.5, 0.5), target.add(0.5, 0.5, 0.5));
         var hit = wearer.level().getEntities(wearer, box).stream().findAny();
         if (hit.isPresent()) {

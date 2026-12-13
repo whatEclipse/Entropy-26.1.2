@@ -66,6 +66,9 @@ public class EntropyRawJsonProvider implements DataProvider {
 
     private static final String BEHEADING = """
                 {
+                  "fabric:load_conditions": [
+                    { "condition": "fabric:all_mods_loaded", "values": ["enchancement"] }
+                  ],
                   "anvil_cost": 2,
                   "description": {
                     "translate": "enchantment.enchancement.beheading"

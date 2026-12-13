@@ -47,19 +47,26 @@ public class ThrownAtlanTridentRenderer extends EntityRenderer<ThrownAtlanTriden
         this.itemModelResolver.updateForTopItem(state.item, renderStack(), ItemDisplayContext.NONE, entity.level(), entity, entity.getId());
     }
 
+    private static final float AXIS_SHIFT = 0.65F;
+    private static final float SIDE_SHIFT = 0.0F;
+    private static final float GROUND_LIFT = 0.1F;
+
     @Override
     public void submit(ThrownAtlanTridentRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
         poseStack.pushPose();
 
+        poseStack.translate(0.0D, GROUND_LIFT * Mth.cos(state.xRot * Mth.DEG_TO_RAD), 0.0D);
+
         poseStack.mulPose(Axis.YP.rotationDegrees(state.yRot + ROTATION_OFFSET_Y));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(state.xRot + ROTATION_OFFSET_X));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(state.xRot));
+        poseStack.translate(-AXIS_SHIFT, SIDE_SHIFT, 0.0D);
+        poseStack.mulPose(Axis.ZP.rotationDegrees(ROTATION_OFFSET_X));
         if (ROTATION_OFFSET_Z != 0.0F) {
             poseStack.mulPose(Axis.XP.rotationDegrees(ROTATION_OFFSET_Z));
         }
         if (SCALE != 1.0F) {
             poseStack.scale(SCALE, SCALE, 1.0F);
         }
-        poseStack.translate(0.0D, -0.5D, -0.0D);
 
         state.item.submit(poseStack, submitNodeCollector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
         poseStack.popPose();

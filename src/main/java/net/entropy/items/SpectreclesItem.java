@@ -170,9 +170,11 @@ public class SpectreclesItem extends Item {
             if (!leftover.isEmpty()) player.drop(leftover, false);
             return true;
         }
-        if (other.getItem() instanceof LensItem && addLens(self, other)) {
+        if (other.getItem() instanceof LensItem && getLenses(self).size() < LensItem.getTotalLenses()) {
+            ItemStack taken = slot.safeTake(1, 1, player);
+            if (taken.isEmpty()) return false;
+            addLens(self, taken);
             playSound(player, EntropySounds.ITEM_SPECTRECLES_INSERT_LENS);
-            slot.setChanged();
             return true;
         }
         return false;

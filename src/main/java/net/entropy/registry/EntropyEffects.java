@@ -2,6 +2,7 @@ package net.entropy.registry;
 
 import net.entropy.Entropy;
 import net.entropy.effects.StunnedEffect;
+import net.entropy.effects.VulnerabilityEffect;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -16,7 +17,7 @@ public class EntropyEffects {
     public static final Holder<MobEffect> OBSCURITY = register("obscurity", new MobEffect(MobEffectCategory.HARMFUL, 0x4E4E4E) {});
     public static final Holder<MobEffect> LUMENANCE = register("lumenance", new MobEffect(MobEffectCategory.BENEFICIAL, 0xFFFFAA) {});
     public static final Holder<MobEffect> FOULNESS = register("foulness", new MobEffect(MobEffectCategory.HARMFUL, 0xFFCECE) {});
-    public static final Holder<MobEffect> VULNERABILITY = register("vulnerability", new MobEffect(MobEffectCategory.HARMFUL, 0xA8F4D3) {});
+    public static final Holder<MobEffect> VULNERABILITY = register("vulnerability", new VulnerabilityEffect() {});
 
 
 

@@ -128,7 +128,6 @@ public class EntropyBlockLootProvider extends FabricBlockLootSubProvider {
     private void generateExtra() {
         String[] self = new String[]{
                 "acacia_branch",
-                "amethyst_brick_slab",
                 "amethyst_brick_stairs",
                 "amethyst_brick_wall",
                 "amethyst_bricks",
@@ -139,8 +138,6 @@ public class EntropyBlockLootProvider extends FabricBlockLootSubProvider {
                 "calcite_brick_stairs",
                 "calcite_brick_wall",
                 "calcite_bricks",
-                "calcite_stairs",
-                "calcite_wall",
                 "cast_iron_crate",
                 "cast_iron_grate",
                 "cast_iron_grate_stairs",
@@ -200,8 +197,6 @@ public class EntropyBlockLootProvider extends FabricBlockLootSubProvider {
                 "tuff_brick_stairs",
                 "tuff_brick_wall",
                 "tuff_bricks",
-                "tuff_stairs",
-                "tuff_wall",
                 "verdigris_hull",
                 "warped_branch",
                 "brilliant_selflit_redstone_lamp",
@@ -233,14 +228,13 @@ public class EntropyBlockLootProvider extends FabricBlockLootSubProvider {
         }
 
         String[] slabs = new String[]{
+                "amethyst_brick_slab",
                 "calcite_brick_slab",
-                "calcite_slab",
                 "cast_iron_sheet_slab",
                 "polished_calcite_slab",
                 "polished_tuff_slab",
                 "smooth_basalt_slab",
-                "tuff_brick_slab",
-                "tuff_slab"};
+                "tuff_brick_slab"};
         for (String name : slabs) {
             Block b = block(name);
             if (hasValidBlock(b) && hasValidItem(b.asItem())) {

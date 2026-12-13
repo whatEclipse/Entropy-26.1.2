@@ -34,6 +34,7 @@ public class AtlanTridentItem extends TridentItem {
                 .stacksTo(1)
                 .enchantable(14)
                 .component(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY)
+                .durability(500)
         );
     }
 

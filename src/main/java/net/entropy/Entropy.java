@@ -1,6 +1,7 @@
 package net.entropy;
 
 import net.entropy.armor.ElysiumArmour;
+import net.entropy.combat.ScytheAttackState;
 import net.entropy.creativetab.EntropyCreativeTab;
 import net.entropy.datacomponents.ContractSigners;
 import net.entropy.events.ContractKillHandler;
@@ -10,6 +11,9 @@ import net.entropy.registry.*;
 import net.entropy.loottable.EntropyLootTableModifier;
 import net.entropy.network.WitnessSignPayload;
 import net.entropy.sounds.EntropySounds;
+import net.entropy.util.HiddenSignText;
+import net.entropy.util.InkyState;
+import net.entropy.util.SkullIgnition;
 import net.entropy.util.SpectreclesNetworking;
 import net.entropy.world.EntropyWorldgen;
 import net.fabricmc.api.ModInitializer;
@@ -46,11 +50,10 @@ public class Entropy implements ModInitializer {
 		EntropyCreativeTab.initialize();
 		EntropyDataComponents.initialize();
 		EntropyAttachments.initialize();
-		net.entropy.util.SkullIgnition.register();
-		net.entropy.util.InkyState.register();
-		net.entropy.util.HiddenSignText.register();
-		net.entropy.world.EntropyWorldgen.register();
-		net.entropy.util.SkullIgnition.registerDispenser();
+		SkullIgnition.register();
+		InkyState.register();
+		HiddenSignText.register();
+		SkullIgnition.registerDispenser();
 		EntropyEffects.initialize();
 		EntropyCriteria.initialize();
 		EntropyPotions.initialize();
@@ -63,7 +66,7 @@ public class Entropy implements ModInitializer {
 		EntropyBlockExtras.registerLamps(EntropyBlocks.SELFLIT_REDSTONE_LAMP, EntropyBlocks.DIM_SELFLIT_REDSTONE_LAMP, EntropyBlocks.BRILLIANT_SELFLIT_REDSTONE_LAMP);
 		ElysiumArmour.init();
 		CheirosiphonItem.init();
-
+		ScytheAttackState.init();
 
 		LootTableEvents.MODIFY.register(EntropyLootTableModifier::modifyLootTables);
 

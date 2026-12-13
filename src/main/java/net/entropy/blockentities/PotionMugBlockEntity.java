@@ -56,10 +56,15 @@ public class PotionMugBlockEntity extends BlockEntity {
         sync();
     }
 
-    /** One third of the mug: applies a third of each effect duration and weakens what remains. */
     public void drink(Player player) {
         List<MobEffectInstance> remaining = new ArrayList<>();
         for (MobEffectInstance e : effects) {
+            if (e.getEffect().value().isInstantenous()) {
+                player.addEffect(new MobEffectInstance(e));   // full strength, duration stays 1
+                remaining.add(new MobEffectInstance(e.getEffect(), e.getDuration(), Math.max(0, e.getAmplifier() - 1),
+                        e.isAmbient(), e.isVisible(), e.showIcon()));
+                continue;
+            }
             player.addEffect(new MobEffectInstance(e.getEffect(), e.getDuration() / 3, e.getAmplifier(),
                     e.isAmbient(), e.isVisible(), e.showIcon()));
             remaining.add(new MobEffectInstance(e.getEffect(), e.getDuration() * 2 / 3, Math.max(0, e.getAmplifier() - 1),

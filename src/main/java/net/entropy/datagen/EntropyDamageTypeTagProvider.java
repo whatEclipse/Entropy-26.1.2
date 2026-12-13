@@ -39,6 +39,7 @@ public class EntropyDamageTypeTagProvider extends FabricTagsProvider<DamageType>
                 .add(EntropyDamageTypes.VULNERABILITY_WASH_AWAY)
                 .add(EntropyDamageTypes.ELYSIUM_ARMOUR_ZAP_PIERCING);
 
-
+        builder(DamageTypeTags.BYPASSES_COOLDOWN)
+                .add(EntropyDamageTypes.ELYSIUM_ARMOUR_ZAP_PIERCING);
     }
 }

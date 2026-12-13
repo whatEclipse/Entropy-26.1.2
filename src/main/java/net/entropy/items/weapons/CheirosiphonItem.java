@@ -62,8 +62,8 @@ public class CheirosiphonItem extends Item {
     @Override
     public void onUseTick(Level level, LivingEntity user, ItemStack stack, int remainingUseDuration) {
         if (!(level instanceof ServerLevel serverLevel)) return;
-
-        if (remainingUseDuration % 2 == 0) {
+        int elapsed = MAX_USE_TICKS - remainingUseDuration;
+        if (elapsed > 0 && elapsed % 120 == 0 && user instanceof Player player) {
             serverLevel.playSound(null, user.getX(), user.getY(), user.getZ(), EntropySounds.CHEIROSIPHON_LOOP, SoundSource.PLAYERS, 1.0F, 1.0F);
         }
 
@@ -96,8 +96,11 @@ public class CheirosiphonItem extends Item {
     public void airBlast(ServerLevel level, Player user) {
         Vec3 look = user.getLookAngle();
         for (Entity e : level.getEntities(user, user.getBoundingBox().expandTowards(look.scale(4.0)))) {
+            if (e instanceof net.minecraft.world.entity.decoration.HangingEntity) continue;
             e.clearFire();
-            e.hurtServer(level, EntropyDamageTypes.source(level, EntropyDamageTypes.CHEIROSIPHON_BLAST, user), 1.0F);
+            if (!(e instanceof net.minecraft.world.entity.item.ItemEntity)) {
+                e.hurtServer(level, EntropyDamageTypes.source(level, EntropyDamageTypes.CHEIROSIPHON_BLAST, user), 1.0F);
+            }
             GravitatorBlockEntity.pushEntity(look.multiply(3.0, 1.5, 3.0), e);
         }
         user.getCooldowns().addCooldown(user.getMainHandItem(), 20);

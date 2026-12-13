@@ -22,6 +22,7 @@ public class EntropyDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(EntropyCleaverLootProvider::new);
 		pack.addProvider(EntropyRecipeProvider::new);
 		pack.addProvider(EntropyDamageTypeTagProvider::new);
+		pack.addProvider(EntropyRawJsonProvider::new);
 	}
 
 	@Override
