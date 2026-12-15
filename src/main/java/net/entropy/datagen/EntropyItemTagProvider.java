@@ -48,7 +48,7 @@ public class EntropyItemTagProvider extends FabricTagsProvider.ItemTagsProvider 
                 .add(TagEntry.optionalTag(Identifier.parse("minecraft:axes")))
                 .add(element("entropy:scythe"));
 
-        getOrCreateRawBuilder(tag("farmersdelight:knives"))
+        getOrCreateRawBuilder(tag("c:tools/knives"))
                 .add(element("entropy:cursed_cleaver"));
 
         getOrCreateRawBuilder(tag("enchancement:strongly_enchanted"))

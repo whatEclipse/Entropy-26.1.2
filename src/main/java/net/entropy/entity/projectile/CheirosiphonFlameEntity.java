@@ -3,6 +3,8 @@ package net.entropy.entity.projectile;
 import net.entropy.registry.EntropyDamageTypes;
 import net.entropy.registry.EntropyParticles;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
@@ -17,6 +19,9 @@ import net.minecraft.world.phys.Vec3;
 
 public class CheirosiphonFlameEntity extends Projectile {
     private static final int LIFETIME = 30;
+    private static final int CONCENTRATED_LIFETIME = 20;
+    private static final EntityDataAccessor<Boolean> CONCENTRATED =
+            SynchedEntityData.defineId(CheirosiphonFlameEntity.class, EntityDataSerializers.BOOLEAN);
 
     public CheirosiphonFlameEntity(EntityType<? extends CheirosiphonFlameEntity> type, Level level) {
         super(type, level);
@@ -35,6 +40,15 @@ public class CheirosiphonFlameEntity extends Projectile {
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        builder.define(CONCENTRATED, false);
+    }
+
+    public void setConcentrated(boolean concentrated) {
+        this.entityData.set(CONCENTRATED, concentrated);
+    }
+
+    public boolean isConcentrated() {
+        return this.entityData.get(CONCENTRATED);
     }
 
     @Override
@@ -62,7 +76,7 @@ public class CheirosiphonFlameEntity extends Projectile {
         this.setPos(to);
         this.setDeltaMovement(velocity.scale(this.isInWater() ? 0.8 : 0.99));
 
-        if (this.tickCount > LIFETIME) {
+        if (this.tickCount > (this.isConcentrated() ? CONCENTRATED_LIFETIME : LIFETIME)) {
             this.discard();
             return;
         }
@@ -77,8 +91,9 @@ public class CheirosiphonFlameEntity extends Projectile {
                 }
             }
         } else {
-            Vec3 speed = this.getDeltaMovement().scale(this.random.nextDouble()).add(
-                    this.random.nextDouble() * 0.1, this.random.nextDouble() * 0.1, this.random.nextDouble() * 0.1);
+            double conc = this.isConcentrated() ? 0.2 : 1.0;
+            Vec3 speed = this.getDeltaMovement().scale(this.random.nextDouble() * conc).add(
+                    this.random.nextDouble() * conc * 0.1, this.random.nextDouble() * conc * 0.1, this.random.nextDouble() * conc * 0.1);
             this.level().addParticle(EntropyParticles.ELYSIUM_FLAME,
                     this.getRandomX(1.0), this.getRandomY(), this.getRandomZ(1.0), speed.x, speed.y, speed.z);
             if (this.isInWaterOrBubble()) {

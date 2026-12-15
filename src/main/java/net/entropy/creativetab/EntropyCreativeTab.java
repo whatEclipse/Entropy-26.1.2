@@ -137,6 +137,11 @@ public class EntropyCreativeTab {
                 output.accept(EntropyItems.SELFLIT_REDSTONE_LAMP_ITEM);
                 output.accept(EntropyItems.BRILLIANT_SELFLIT_REDSTONE_LAMP_ITEM);
                 output.accept(EntropyItems.CHEIROSIPHON);
+                for (var cheirosiphonEnchant : java.util.List.of(EntropyEnchantments.JET, EntropyEnchantments.GHASTLY, EntropyEnchantments.LEAP)) {
+                    ItemStack enchantedCheirosiphon = new ItemStack(EntropyItems.CHEIROSIPHON);
+                    enchantedCheirosiphon.enchant(parameters.holders().getOrThrow(cheirosiphonEnchant), 1);
+                    output.accept(enchantedCheirosiphon);
+                }
 
                 output.accept(EntropyItems.LARD);
                 output.accept(EntropyItems.ROTTEN_LARD);

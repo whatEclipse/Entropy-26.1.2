@@ -20,6 +20,7 @@ public final class EntropyDamageTypes {
     public static final ResourceKey<DamageType> CHEIROSIPHON_BLAST = key("cheirosiphon_blast");
     public static final ResourceKey<DamageType> CHEIROSIPHON_OVERHEAT = key("cheirosiphon_overheat");
     public static final ResourceKey<DamageType> CHEIROSIPHON_OVERHEAT_MAIN_HAND = key("cheirosiphon_overheat_main_hand");
+    public static final ResourceKey<DamageType> GHASTLY_FIREBALL = key("ghastly_fireball");
     public static final ResourceKey<DamageType> ELYSIUM_ARMOUR_ZAP = key("elysium_armour_zap");
     public static final ResourceKey<DamageType> ELYSIUM_ARMOUR_ZAP_PIERCING = key("elysium_armour_zap_piercing");
     public static final ResourceKey<DamageType> VULNERABILITY_WASH_AWAY = key("vulnerability_wash_away");
@@ -33,7 +34,7 @@ public final class EntropyDamageTypes {
 
     public static void bootstrap(BootstrapContext<DamageType> ctx) {
         for (ResourceKey<DamageType> k : new ResourceKey[]{ELECTRODE, CHEIROSIPHON, CHEIROSIPHON_BLAST, CHEIROSIPHON_OVERHEAT,
-                CHEIROSIPHON_OVERHEAT_MAIN_HAND, ELYSIUM_ARMOUR_ZAP, ELYSIUM_ARMOUR_ZAP_PIERCING, VULNERABILITY_WASH_AWAY}) {
+                CHEIROSIPHON_OVERHEAT_MAIN_HAND, GHASTLY_FIREBALL, ELYSIUM_ARMOUR_ZAP, ELYSIUM_ARMOUR_ZAP_PIERCING, VULNERABILITY_WASH_AWAY}) {
             ctx.register(k, new DamageType("entropy." + k.identifier().getPath(), DamageScaling.WHEN_CAUSED_BY_LIVING_NON_PLAYER, 0.1F));
         }
         ctx.register(WARDING_FIRE, new DamageType("entropy.warding_fire", DamageScaling.WHEN_CAUSED_BY_LIVING_NON_PLAYER, 0.1F, DamageEffects.BURNING));

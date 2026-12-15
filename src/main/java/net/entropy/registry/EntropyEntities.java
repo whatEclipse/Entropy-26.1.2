@@ -2,6 +2,7 @@ package net.entropy.registry;
 
 import net.entropy.Entropy;
 import net.entropy.entity.projectile.CheirosiphonFlameEntity;
+import net.entropy.entity.projectile.GhastlyFireballEntity;
 import net.entropy.entity.projectile.ThrownAtlanTridentEntity;
 import net.entropy.entity.projectile.BloodScytheEntity;
 import net.minecraft.core.Registry;
@@ -66,6 +67,15 @@ public class EntropyEntities {
                     .clientTrackingRange(8)
                     .updateInterval(2)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Entropy.MOD_ID,"cheirosiphon_flame"))));
+
+    public static final EntityType<GhastlyFireballEntity> GHASTLY_FIREBALL = create("ghastly_fireball",
+            EntityType.Builder.<GhastlyFireballEntity>of(GhastlyFireballEntity::new, MobCategory.MISC)
+                    .sized(1.0F, 1.0F)
+                    .fireImmune()
+                    .noSave()
+                    .clientTrackingRange(8)
+                    .updateInterval(10)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Entropy.MOD_ID, "ghastly_fireball"))));
 
     private static <T extends EntityType<? extends Entity>> T create(String name, T entity) {
         ENTITIES.put(entity, Identifier.fromNamespaceAndPath(Entropy.MOD_ID, name));

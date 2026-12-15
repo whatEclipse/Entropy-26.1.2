@@ -25,7 +25,8 @@ public class EntropyDamageTypeTagProvider extends FabricTagsProvider<DamageType>
                 .add(EntropyDamageTypes.CHEIROSIPHON_OVERHEAT_MAIN_HAND);
 
         builder(DamageTypeTags.IS_PROJECTILE)
-                .add(EntropyDamageTypes.CHEIROSIPHON);
+                .add(EntropyDamageTypes.CHEIROSIPHON)
+                .add(EntropyDamageTypes.GHASTLY_FIREBALL);
 
         builder(DamageTypeTags.NO_KNOCKBACK)
                 .add(EntropyDamageTypes.WARDING_FIRE)

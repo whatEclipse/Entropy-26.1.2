@@ -88,6 +88,7 @@ public class EntropyItems {
     public static final Item REPULSOR_ITEM = registerBlockItem("repulsor", EntropyBlocks.REPULSOR);
     public static final Item ELECTRODE_ITEM = registerBlockItem("electrode", EntropyBlocks.ELECTRODE);
 
+    public static final Item GHASTLY_FIREBALL = registerItem("ghastly_fireball", properties -> new Item(properties.stacksTo(16)));
     public static final Item CHEIROSIPHON = registerItem("cheirosiphon", properties -> new CheirosiphonItem(properties.stacksTo(1)));
 
     public static final Item ELYSIUM_HELMET = registerItem("elysium_helmet", p -> new Item(p.humanoidArmor(EntropyArmorMaterials.ELYSIUM_MATERIAL, ArmorType.HELMET)));
@@ -192,7 +193,6 @@ public class EntropyItems {
     public static final Item CURSED_CLEAVER = registerItem("cursed_cleaver", properties -> new CursedCleaverItem(properties.stacksTo(1)));
     public static final Item MOTH_BOTTLE = registerItem("moth_bottle", properties -> new MothBottleItem(properties.stacksTo(16)));
 
-    // heads
     public static final Item DROWNED_HEAD = registerHeadItem("drowned_head", EntropyBlocks.DROWNED_HEAD, EntropyBlocks.DROWNED_WALL_HEAD);
     public static final Item HUSK_HEAD = registerHeadItem("husk_head", EntropyBlocks.HUSK_HEAD, EntropyBlocks.HUSK_WALL_HEAD);
     public static final Item STRAY_SKULL = registerHeadItem("stray_skull", EntropyBlocks.STRAY_SKULL, EntropyBlocks.STRAY_WALL_SKULL);

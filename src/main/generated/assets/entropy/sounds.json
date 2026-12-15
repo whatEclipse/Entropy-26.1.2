@@ -378,6 +378,13 @@
     ],
     "subtitle": "entropy.subtitles.entity.blot.prepare_throw"
   },
+  "entity.ghastly_fireball.parry": {
+    "sounds": [
+      "entropy:entity/ghastly_fireball/parry_1",
+      "entropy:entity/ghastly_fireball/parry_2"
+    ],
+    "subtitle": "entropy.subtitles.entity.ghastly_fireball.parry"
+  },
   "i_will_never_be_on_your_side_again": {
     "sounds": [
       {
@@ -395,6 +402,14 @@
       "entropy:item/cheirosiphon/blast_4"
     ],
     "subtitle": "entropy.subtitles.item.cheirosiphon.blast"
+  },
+  "item.cheirosiphon.ghastly_blast": {
+    "sounds": [
+      "entropy:item/cheirosiphon/ghastly_blast_1",
+      "entropy:item/cheirosiphon/ghastly_blast_2",
+      "entropy:item/cheirosiphon/ghastly_blast_3"
+    ],
+    "subtitle": "entropy.subtitles.item.cheirosiphon.ghastly_blast"
   },
   "item.cheirosiphon.loop": {
     "sounds": [

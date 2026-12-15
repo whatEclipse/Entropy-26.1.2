@@ -2,6 +2,7 @@ package net.entropy.items.weapons;
 
 import net.entropy.blockentities.GravitatorBlockEntity;
 import net.entropy.entity.projectile.CheirosiphonFlameEntity;
+import net.entropy.entity.projectile.GhastlyFireballEntity;
 import net.entropy.network.AirblastPayload;
 import net.entropy.attachment.HeatState;
 import net.entropy.registry.*;
@@ -11,7 +12,6 @@ import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -30,6 +30,7 @@ import net.minecraft.world.phys.Vec3;
 
 public class CheirosiphonItem extends Item {
     public static final int MAX_HEAT = 100;
+    public static final int MAX_LEAP_CHARGE = 40;
     private static final int MAX_USE_TICKS = 999_999_990;
 
     public CheirosiphonItem(Properties properties) {
@@ -86,10 +87,12 @@ public class CheirosiphonItem extends Item {
             consumeFireCharge(player);
         }
 
+        boolean jet = EntropyEnchantments.level(level.registryAccess(), EntropyEnchantments.JET, stack) > 0;
         CheirosiphonFlameEntity flame = new CheirosiphonFlameEntity(EntropyEntities.CHEIROSIPHON_FLAME, level);
         flame.setOwner(user);
+        flame.setConcentrated(jet);
         flame.setPos(user.getX(), user.getEyeY() - 0.1 - flame.getBbHeight() / 2.0, user.getZ());
-        flame.shoot(user, 30.0F, 1.0F);
+        flame.shoot(user, jet ? 3.0F : 30.0F, jet ? 2.0F : 1.0F);
         serverLevel.addFreshEntity(flame);
     }
 
@@ -104,8 +107,43 @@ public class CheirosiphonItem extends Item {
             GravitatorBlockEntity.pushEntity(look.multiply(3.0, 1.5, 3.0), e);
         }
         user.getCooldowns().addCooldown(user.getMainHandItem(), 20);
+        blastFx(level, user.getEyePosition().add(look), look);
+    }
 
-        Vec3 spawn = user.getEyePosition().add(look);
+    public void handleAirblast(ServerLevel level, Player user, int strength) {
+        ItemStack held = user.getMainHandItem();
+        if (EntropyEnchantments.level(level.registryAccess(), EntropyEnchantments.GHASTLY, held) > 0) {
+            fireGhastlyBlast(level, user);
+        } else if (EntropyEnchantments.level(level.registryAccess(), EntropyEnchantments.LEAP, held) > 0) {
+            leap(level, user, strength);
+        } else {
+            airBlast(level, user);
+        }
+    }
+
+    private void fireGhastlyBlast(ServerLevel level, Player user) {
+        Vec3 dir = user.getLookAngle().normalize();
+        GhastlyFireballEntity ball = new GhastlyFireballEntity(level, user, dir, 1);
+        ball.setPos(user.getX() + dir.x, user.getEyeY() + dir.y, user.getZ() + dir.z);
+        ball.accelerationPower = 0.2;
+        ball.setDeltaMovement(dir.scale(0.2));
+        level.addFreshEntity(ball);
+
+        user.getCooldowns().addCooldown(user.getMainHandItem(), 30);
+        level.playSound(null, user.getX(), user.getY(), user.getZ(), EntropySounds.CHEIROSIPHON_GHASTLY_BLAST, SoundSource.PLAYERS, 1.0F, 1.0F);
+    }
+
+    private void leap(ServerLevel level, Player user, int strength) {
+        int charge = Math.max(0, Math.min(strength, MAX_LEAP_CHARGE));
+        if (charge == 0) return;
+        Vec3 look = user.getLookAngle();
+        Vec3 direction = look.normalize().scale(charge / 30.0);
+        GravitatorBlockEntity.pushEntity(direction.multiply(-5.0, -5.0, -5.0), user);
+        user.getCooldowns().addCooldown(user.getMainHandItem(), 5);
+        blastFx(level, user.getEyePosition().add(look), look);
+    }
+
+    private static void blastFx(ServerLevel level, Vec3 spawn, Vec3 look) {
         level.playSound(null, spawn.x, spawn.y, spawn.z, EntropySounds.CHEIROSIPHON_BLAST, SoundSource.PLAYERS, 1.0F, 1.0F);
         for (int i = 1; i <= 3; i++) {
             Vec3 v = look.scale(0.45 * (i / 3.0));
@@ -158,11 +196,14 @@ public class CheirosiphonItem extends Item {
         boolean using = hand != null && hand == player.getUsedItemHand() && player.isUsingItem();
         long time = player.level().getGameTime();
 
+        boolean jet = hand != null
+                && EntropyEnchantments.level(player.registryAccess(), EntropyEnchantments.JET, player.getItemInHand(hand)) > 0;
+
         int heat;
         if (using) {
-            heat = state.heat() + (hand == InteractionHand.MAIN_HAND ? 1 : 2);
+            heat = state.heat() + (hand == InteractionHand.MAIN_HAND ? (jet ? 2 : 1) : (jet ? 3 : 2));
         } else if (hand == InteractionHand.MAIN_HAND) {
-            heat = state.heat() - (int) (time % 2L);
+            heat = state.heat() - (jet ? (time % 3L == 0L ? 1 : 0) : (int) (time % 2L));
         } else {
             heat = state.heat() - (time % 3L == 0L ? 0 : 1);
         }
@@ -187,7 +228,7 @@ public class CheirosiphonItem extends Item {
                     if (held.is(EntropyItems.CHEIROSIPHON)
                             && !player.getCooldowns().isOnCooldown(held)
                             && !isOverheated(player)) {
-                        ((CheirosiphonItem) EntropyItems.CHEIROSIPHON).airBlast((ServerLevel) player.level(), player);
+                        ((CheirosiphonItem) EntropyItems.CHEIROSIPHON).handleAirblast((ServerLevel) player.level(), player, payload.strength());
                     }
                 }));
 

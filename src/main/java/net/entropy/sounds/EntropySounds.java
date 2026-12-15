@@ -77,6 +77,10 @@ public class EntropySounds {
             "item/cheirosiphon/loop");
     public static final SoundEvent CHEIROSIPHON_BLAST = createBlockSound("item.cheirosiphon.blast", "entropy.subtitles.item.cheirosiphon.blast",
             "item/cheirosiphon/blast_1", "item/cheirosiphon/blast_2", "item/cheirosiphon/blast_3", "item/cheirosiphon/blast_4");
+    public static final SoundEvent CHEIROSIPHON_GHASTLY_BLAST = createBlockSound("item.cheirosiphon.ghastly_blast", "entropy.subtitles.item.cheirosiphon.ghastly_blast",
+            "item/cheirosiphon/ghastly_blast_1", "item/cheirosiphon/ghastly_blast_2", "item/cheirosiphon/ghastly_blast_3");
+    public static final SoundEvent GHASTLY_FIREBALL_PARRY = createBlockSound("entity.ghastly_fireball.parry", "entropy.subtitles.entity.ghastly_fireball.parry",
+            "entity/ghastly_fireball/parry_1", "entity/ghastly_fireball/parry_2");
 
     public static final Holder.Reference<SoundEvent> DELIRIO = registerJukeBoxSong("delirio");
     public static final Holder.Reference<SoundEvent> I_WILL_NEVER_BE_ON_YOUR_SIDE_AGAIN = registerJukeBoxSong("i_will_never_be_on_your_side_again");

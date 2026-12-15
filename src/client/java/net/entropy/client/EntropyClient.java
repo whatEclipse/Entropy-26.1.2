@@ -82,6 +82,7 @@ public class EntropyClient implements ClientModInitializer {
 		EntityRendererRegistry.register(EntropyEntities.BLOT, BlotRenderer::new);
 		EntityRendererRegistry.register(EntropyEntities.BLOT_HEAD, BlotHeadEntityRenderer::new);
 		EntityRendererRegistry.register(EntropyEntities.CHEIROSIPHON_FLAME, CheirosiphonFlameRenderer::new);
+		EntityRendererRegistry.register(EntropyEntities.GHASTLY_FIREBALL, context -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(context, 3.0F, true));
 
 	}
 }
