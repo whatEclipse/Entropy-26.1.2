@@ -64,7 +64,7 @@ public class CheirosiphonItem extends Item {
     public void onUseTick(Level level, LivingEntity user, ItemStack stack, int remainingUseDuration) {
         if (!(level instanceof ServerLevel serverLevel)) return;
         int elapsed = MAX_USE_TICKS - remainingUseDuration;
-        if (elapsed > 0 && elapsed % 120 == 0 && user instanceof Player player) {
+        if (elapsed % 2 == 0 && user instanceof Player) {
             serverLevel.playSound(null, user.getX(), user.getY(), user.getZ(), EntropySounds.CHEIROSIPHON_LOOP, SoundSource.PLAYERS, 1.0F, 1.0F);
         }
 
