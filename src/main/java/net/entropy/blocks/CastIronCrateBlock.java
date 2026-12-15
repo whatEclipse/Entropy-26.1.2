@@ -17,10 +17,6 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
-/**
- * Decorative crate: faces any direction and toggles its lid when used.
- * It has no inventory (that would need a block entity).
- */
 public class CastIronCrateBlock extends Block {
     public static final MapCodec<CastIronCrateBlock> CODEC = simpleCodec(CastIronCrateBlock::new);
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;

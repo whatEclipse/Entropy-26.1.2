@@ -65,7 +65,7 @@ public final class HiddenSignText {
 
     private static boolean finishedEditing(MinecraftServer server, Editing e) {
         ServerLevel level = server.getLevel(e.dim());
-        if (level == null || !level.hasChunkAt(e.pos())) return true;   // the load hook below cleans up
+        if (level == null || !level.hasChunkAt(e.pos())) return true;
         if (!(level.getBlockEntity(e.pos()) instanceof SignBlockEntity sign)) return true;
         if (!sign.getAttachedOrElse(EntropyAttachments.HIDDEN_SIGN_TEXT, Data.EMPTY).editing()) return true;
         ServerPlayer editor = server.getPlayerList().getPlayer(e.editor());

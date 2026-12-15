@@ -30,7 +30,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** A wall/floor/ceiling mounted lever-like gear stick with 7 redstone power levels. */
 public class StickshiftBlock extends FaceAttachedHorizontalDirectionalBlock {
     public static final MapCodec<StickshiftBlock> CODEC = simpleCodec(StickshiftBlock::new);
     public static final IntegerProperty POWER = IntegerProperty.create("power", 0, 6);

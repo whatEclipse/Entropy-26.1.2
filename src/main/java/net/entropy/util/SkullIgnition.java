@@ -18,12 +18,8 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.EntityReference;
-import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntitySelector;
-import net.minecraft.world.entity.TamableAnimal;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.monster.warden.Warden;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -162,13 +158,17 @@ public final class SkullIgnition {
     public static Entity spawnEntity(ServerLevel level, Vec3 pos, EntityType<?> type, UUID owner) {
         Entity entity = type.create(level, EntitySpawnReason.TRIGGERED);
         if (entity == null) return null;
+        entity.snapTo(pos.x, pos.y, pos.z, 0.0F, 0.0F);
+        if (entity instanceof Warden warden) {
+            warden.finalizeSpawn(level, level.getCurrentDifficultyAt(BlockPos.containing(pos)),
+                    EntitySpawnReason.TRIGGERED, null);
+        }
         if (entity instanceof TamableAnimal tamable && owner != null) {
             tamable.setOwnerReference(EntityReference.of(owner));
             tamable.setTame(true, true);
             tamable.setTarget(null);
         }
         if (entity instanceof BlotEntity blot) blot.updateState(BlotState.SPAWN);
-        entity.snapTo(pos.x, pos.y, pos.z, 0.0F, 0.0F);
         level.addFreshEntity(entity);
         return entity;
     }

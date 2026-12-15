@@ -51,6 +51,12 @@ public class EntropyItemTagProvider extends FabricTagsProvider.ItemTagsProvider 
         getOrCreateRawBuilder(tag("farmersdelight:knives"))
                 .add(element("entropy:cursed_cleaver"));
 
+        getOrCreateRawBuilder(tag("enchancement:strongly_enchanted"))
+                .add(element("entropy:elysium_helmet"))
+                .add(element("entropy:elysium_chestplate"))
+                .add(element("entropy:elysium_leggings"))
+                .add(element("entropy:elysium_boots"));
+
         getOrCreateRawBuilder(tag("entropy:branches"))
                 .add(element("entropy:crimson_branch"))
                 .add(element("entropy:warped_branch"))

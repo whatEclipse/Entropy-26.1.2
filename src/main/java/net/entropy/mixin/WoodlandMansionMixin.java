@@ -9,12 +9,6 @@ import org.spongepowered.asm.mixin.injection.At;
 
 import java.util.List;
 
-/**
- * Befoul WoodlandMansionGeneratorMixin: mansion pieces get a structure processor that swaps torches for lit warding candles.
- * UNVERIFIED for 26.1: the original wrapped three List.add calls in the layout generator (generate #3, #4 and addEntrance) and mutated
- * each WoodlandMansionPiece's place settings before it was added. Class / method names below are the Mojang names of the 1.20-1.21 code;
- * require = 0 so nothing breaks if they moved, the candles simply won't appear.
- */
 @Pseudo
 @Mixin(targets = "net.minecraft.world.level.levelgen.structure.structures.WoodlandMansionPieces$MansionPiecePlacer")
 public abstract class WoodlandMansionMixin {

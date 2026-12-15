@@ -9,11 +9,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/**
- * Befoul UpdateAttackTargetTaskMixin: mobs near a lit cursed candle never start attacking. In 26.1 StartAttacking is a builder lambda
- * with nothing to hook, so brain based mobs (piglins, hoglins, ...) get their attack target wiped right after their brain tick instead.
- * Goal based mobs are handled by NearestAttackableTargetGoalMixin / HurtByTargetGoalMixin.
- */
 @Mixin(Mob.class)
 public abstract class MobBrainCursedCandleMixin {
     @Inject(method = "tick", at = @At("TAIL"), require = 0)

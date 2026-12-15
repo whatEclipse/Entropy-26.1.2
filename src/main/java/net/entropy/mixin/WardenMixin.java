@@ -16,7 +16,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Warden.class)
 public abstract class WardenMixin {
-    // Befoul used Yarn "isEnemy"; Mojang name is canTargetEntity(Entity) — verify in 26.1.
     @Inject(method = "canTargetEntity", at = @At("HEAD"), cancellable = true, require = 0)
     private void entropy$fouled(Entity entity, CallbackInfoReturnable<Boolean> cir) {
         Warden self = (Warden) (Object) this;
